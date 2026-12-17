@@ -1,647 +1,427 @@
-
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
-
+import { useRef } from "react";
+import { motion, useInView, useReducedMotion } from "motion/react";
+import type { IconType } from "react-icons";
 import {
-  animate,
-  motion,
-  useInView,
-  useScroll,
-  useTransform,
-} from "motion/react";
-
-import gsap from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
-
+  SiReact,
+  SiNextdotjs,
+  SiTypescript,
+  SiJavascript,
+  SiTailwindcss,
+  SiNodedotjs,
+} from "react-icons/si";
 import {
   FiArrowUpRight,
   FiCode,
   FiLayers,
-  FiMapPin,
-  FiShoppingBag,
   FiStar,
 } from "react-icons/fi";
 
-// ---------------------------------------------
-// Animation Variants
-// ---------------------------------------------
-
-const containerVariants = {
-  hidden: {},
-  visible: {
-    transition: {
-      staggerChildren: 0.16,
-    },
+const technologies: {
+  name: string;
+  Icon: IconType;
+  color: string;
+  position: string;
+  delay: number;
+}[] = [
+  {
+    name: "TypeScript",
+    Icon: SiTypescript,
+    color: "#3178C6",
+    position: "left-[5%] top-[17%]",
+    delay: 0,
   },
-};
-
-const revealVariants = {
-  hidden: {
-    opacity: 0,
-    y: 45,
+  {
+    name: "JavaScript",
+    Icon: SiJavascript,
+    color: "#E8C928",
+    position: "right-[5%] top-[15%]",
+    delay: 0.5,
   },
+  {
+    name: "Tailwind CSS",
+    Icon: SiTailwindcss,
+    color: "#38BDF8",
+    position: "left-[1%] bottom-[20%]",
+    delay: 1,
+  },
+  {
+    name: "Node.js",
+    Icon: SiNodedotjs,
+    color: "#5FA04E",
+    position: "right-[3%] bottom-[18%]",
+    delay: 1.5,
+  },
+];
+
+const reveal = {
+  hidden: { opacity: 0, y: 35 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1] as const,
-    },
+    transition: { duration: 0.75, ease: "easeOut" as const },
   },
 };
 
-// ---------------------------------------------
-// Animated Statistics
-// ---------------------------------------------
-
-interface StatProps {
-  value: number;
-  suffix?: string;
-  label: string;
-}
-
-function AnimatedStat({ value, suffix = "", label }: StatProps) {
-  const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, {
-    once: true,
-    amount: 0.6,
-  });
-
-  const [count, setCount] = useState(0);
-
-  useEffect(() => {
-    if (!isInView) return;
-
-    const controls = animate(0, value, {
-      duration: 1.8,
-      ease: "easeOut",
-      onUpdate: (latest) => {
-        setCount(Math.round(latest));
-      },
-    });
-
-    return () => controls.stop();
-  }, [isInView, value]);
-
-  return (
-    <div ref={ref}>
-      <div className="flex items-baseline gap-1">
-        <span className="font-[family-name:var(--font-heading)] text-4xl font-bold tracking-tight text-[#A52D50] sm:text-5xl">
-          {String(count).padStart(2, "0")}
-        </span>
-
-        <span className="text-2xl font-bold text-[#A52D50]">
-          {suffix}
-        </span>
-      </div>
-
-      <p className="mt-2 text-sm text-[#351525]/55">
-        {label}
-      </p>
-    </div>
-  );
-}
-
-// ---------------------------------------------
-// Bento Card
-// ---------------------------------------------
-
-interface ExpertiseCardProps {
-  icon: React.ReactNode;
-  number: string;
-  title: string;
-  description: string;
-}
-
-function ExpertiseCard({
-  icon,
-  number,
-  title,
-  description,
-}: ExpertiseCardProps) {
+function TechBubble({
+  name,
+  Icon,
+  color,
+  position,
+  delay,
+  reducedMotion,
+}: {
+  name: string;
+  Icon: IconType;
+  color: string;
+  position: string;
+  delay: number;
+  reducedMotion: boolean;
+}) {
   return (
     <motion.div
-      whileHover={{
-        y: -8,
-        transition: {
-          duration: 0.3,
-          ease: "easeOut",
+      className={`absolute ${position} z-20`}
+      initial={{ opacity: 0, scale: 0.5 }}
+      whileInView={{ opacity: 1, scale: 1 }}
+      viewport={{ once: true, amount: 0.3 }}
+      animate={
+        reducedMotion
+          ? undefined
+          : { y: [0, -12, 0], rotate: [0, 4, 0] }
+      }
+      transition={{
+        opacity: { duration: 0.5, delay },
+        scale: { duration: 0.5, delay },
+        y: { duration: 4 + delay, repeat: Infinity, ease: "easeInOut" },
+        rotate: {
+          duration: 5 + delay,
+          repeat: Infinity,
+          ease: "easeInOut",
         },
       }}
-      className="group relative overflow-hidden rounded-2xl border border-[#351525]/10 bg-white p-6 transition-colors duration-300 hover:border-[#A52D50]/40"
     >
-      <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#D49AAA]/10 blur-2xl transition-transform duration-500 group-hover:scale-150" />
-
-      <div className="relative flex items-center justify-between">
-        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50] transition-all duration-300 group-hover:rotate-6 group-hover:bg-[#A52D50] group-hover:text-white">
-          {icon}
-        </div>
-
-        <span className="text-xs font-medium tracking-widest text-[#351525]/30">
-          {number}
+      <div className="group flex items-center gap-2.5 rounded-2xl border border-white/15 bg-[#351525]/85 px-3 py-3 shadow-[0_15px_45px_rgba(20,0,10,0.3)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-1 hover:border-[#D49AAA]/60 sm:gap-3 sm:px-4">
+        <Icon size={23} color={color} />
+        <span className="text-xs font-semibold text-white sm:text-sm">
+          {name}
         </span>
       </div>
-
-      <div className="relative mt-8">
-        <h3 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#351525]">
-          {title}
-        </h3>
-
-        <p className="mt-2 text-sm leading-7 text-[#351525]/60">
-          {description}
-        </p>
-      </div>
-
-      <FiArrowUpRight
-        size={20}
-        className="absolute bottom-6 right-6 text-[#A52D50] opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:-translate-y-1 group-hover:opacity-100"
-      />
     </motion.div>
   );
 }
 
-// ---------------------------------------------
-// About Section
-// ---------------------------------------------
+function TechnologyVisual({
+  reducedMotion,
+}: {
+  reducedMotion: boolean;
+}) {
+  return (
+    <div className="relative mx-auto aspect-square w-full max-w-[570px]">
+      {/* Background glow */}
+      <div className="absolute left-1/2 top-1/2 h-[75%] w-[75%] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#A52D50]/20 blur-[85px]" />
+
+      {/* Decorative background text */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 select-none text-[100px] font-black tracking-tighter text-[#A52D50]/[0.045] sm:text-[145px]">
+        CODE
+      </div>
+
+      {/* Orbit rings */}
+      <motion.div
+        className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-[#A52D50]/25"
+        animate={reducedMotion ? undefined : { rotate: 360 }}
+        transition={{ duration: 35, repeat: Infinity, ease: "linear" }}
+      />
+
+      <motion.div
+        className="absolute left-1/2 top-1/2 h-[58%] w-[58%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-[#D49AAA]/40"
+        animate={reducedMotion ? undefined : { rotate: -360 }}
+        transition={{ duration: 25, repeat: Infinity, ease: "linear" }}
+      />
+
+      {/* Orbit dots */}
+      <motion.div
+        className="absolute left-1/2 top-[11%] h-3 w-3 rounded-full bg-[#A52D50] shadow-[0_0_20px_5px_rgba(165,45,80,0.35)]"
+        animate={reducedMotion ? undefined : { rotate: 360 }}
+        transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
+        style={{ transformOrigin: "0 220px" }}
+      />
+
+      <motion.div
+        className="absolute bottom-[15%] right-[15%] h-2.5 w-2.5 rounded-full bg-[#D49AAA] shadow-[0_0_18px_5px_rgba(212,154,170,0.4)]"
+        animate={
+          reducedMotion ? undefined : { scale: [1, 1.7, 1], opacity: [0.5, 1, 0.5] }
+        }
+        transition={{ duration: 2.5, repeat: Infinity }}
+      />
+
+      {/* Floating technology badges */}
+      {technologies.map((tech) => (
+        <TechBubble
+          key={tech.name}
+          {...tech}
+          reducedMotion={reducedMotion}
+        />
+      ))}
+
+      {/* Main React card */}
+      <motion.div
+        className="absolute left-1/2 top-1/2 z-10 flex h-[43%] w-[43%] -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-[32px] border border-white/60 bg-white/75 shadow-[0_25px_80px_rgba(80,20,45,0.16)] backdrop-blur-2xl sm:rounded-[42px]"
+        initial={{ opacity: 0, scale: 0.7, rotate: -12 }}
+        whileInView={{ opacity: 1, scale: 1, rotate: 0 }}
+        viewport={{ once: true, amount: 0.3 }}
+        transition={{ duration: 0.9, ease: "easeOut" }}
+        animate={
+          reducedMotion
+            ? undefined
+            : { y: ["-50%", "calc(-50% - 9px)", "-50%"] }
+        }
+        style={{ translateX: "-50%" }}
+      >
+        <div className="absolute inset-3 rounded-[25px] border border-[#A52D50]/10 sm:inset-4 sm:rounded-[32px]" />
+
+        <motion.div
+          animate={reducedMotion ? undefined : { rotate: 360 }}
+          transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
+          className="relative"
+        >
+          <SiReact
+            className="h-24 w-24 drop-shadow-[0_12px_25px_rgba(97,218,251,0.25)] sm:h-36 sm:w-36"
+            color="#61DAFB"
+          />
+        </motion.div>
+
+        <div className="absolute bottom-[-17px] left-1/2 flex -translate-x-1/2 items-center gap-2 whitespace-nowrap rounded-full border border-[#E9DCE1] bg-white px-4 py-2 shadow-lg">
+          <span className="h-2 w-2 rounded-full bg-[#61DAFB]" />
+          <span className="text-xs font-bold tracking-wide text-[#351525]">
+            REACT.JS
+          </span>
+        </div>
+      </motion.div>
+
+      {/* Next.js floating glass panel */}
+      <motion.div
+        className="absolute bottom-[10%] left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-2xl border border-white/15 bg-[#351525] px-4 py-3 text-white shadow-[0_15px_40px_rgba(53,21,37,0.3)] sm:bottom-[8%] sm:px-5 sm:py-4"
+        initial={{ opacity: 0, y: 25 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        animate={
+          reducedMotion ? undefined : { y: [0, -7, 0] }
+        }
+        transition={{
+          opacity: { duration: 0.7, delay: 0.4 },
+          y: { duration: 4, repeat: Infinity, ease: "easeInOut" },
+        }}
+      >
+        <SiNextdotjs size={30} />
+        <div>
+          <p className="text-sm font-bold">Next.js</p>
+          <p className="text-[10px] text-white/55">Modern web framework</p>
+        </div>
+        <FiArrowUpRight className="ml-2 text-[#D49AAA]" size={18} />
+      </motion.div>
+
+      {/* Small decorative code card */}
+      <motion.div
+        className="absolute right-[5%] top-[38%] z-20 hidden rounded-xl border border-white/15 bg-[#351525]/90 p-3 shadow-xl backdrop-blur-lg sm:block"
+        initial={{ opacity: 0, x: 25 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        animate={reducedMotion ? undefined : { y: [0, 8, 0] }}
+        transition={{
+          opacity: { duration: 0.6, delay: 0.6 },
+          y: { duration: 5, repeat: Infinity, ease: "easeInOut" },
+        }}
+      >
+        <div className="mb-2 flex gap-1">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E87991]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#E8C928]" />
+          <span className="h-1.5 w-1.5 rounded-full bg-[#61C58A]" />
+        </div>
+        <div className="space-y-1 font-mono text-[9px]">
+          <p className="text-[#D49AAA]">const <span className="text-white">build</span> = () =&gt; {"{"}</p>
+          <p className="pl-3 text-[#61DAFB]">createExperience();</p>
+          <p className="text-[#D49AAA]">{"}"}</p>
+        </div>
+      </motion.div>
+
+      {/* Bottom left code icon */}
+      <motion.div
+        className="absolute bottom-[13%] left-[12%] z-20 flex h-12 w-12 items-center justify-center rounded-2xl border border-[#A52D50]/10 bg-white shadow-lg sm:h-14 sm:w-14"
+        animate={
+          reducedMotion ? undefined : { rotate: [0, 8, 0, -8, 0], y: [0, -5, 0] }
+        }
+        transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
+      >
+        <FiCode size={25} className="text-[#A52D50]" />
+      </motion.div>
+
+      {/* Sparkles */}
+      <FiStar  className="absolute left-[47%] top-[8%] text-[#A52D50]/50" size={22} />
+      <FiStar  className="absolute bottom-[28%] right-[12%] text-[#D49AAA]" size={18} />
+    </div>
+  );
+}
 
 export default function AboutSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const timelineRef = useRef<HTMLDivElement>(null);
-  const timelinePathRef = useRef<SVGPathElement>(null);
-
-  // Profile image parallax
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ["start end", "end start"],
-  });
-
-  const imageY = useTransform(
-    scrollYProgress,
-    [0, 1],
-    [35, -35]
-  );
-
-  // Heading reveal
-  const headingInView = useInView(sectionRef, {
-    once: true,
-    amount: 0.15,
-  });
-
-  // GSAP timeline line animation
-  useEffect(() => {
-    const path = timelinePathRef.current;
-    const timeline = timelineRef.current;
-
-    if (!path || !timeline) return;
-
-    gsap.registerPlugin(ScrollTrigger);
-
-    const length = path.getTotalLength();
-
-    const ctx = gsap.context(() => {
-      gsap.set(path, {
-        strokeDasharray: length,
-        strokeDashoffset: length,
-      });
-
-      gsap.to(path, {
-        strokeDashoffset: 0,
-        ease: "none",
-        scrollTrigger: {
-          trigger: timeline,
-          start: "top 75%",
-          end: "bottom 65%",
-          scrub: 1,
-        },
-      });
-    }, timeline);
-
-    return () => ctx.revert();
-  }, []);
+  const isInView = useInView(sectionRef, { once: true, amount: 0.15 });
+  const reducedMotion = useReducedMotion() ?? false;
 
   return (
     <section
-      id="about"
       ref={sectionRef}
-      className="relative overflow-hidden bg-[#F5F5F5] px-6 py-28 lg:px-10 lg:py-36"
+      id="about"
+      className="relative overflow-hidden bg-[#F5F5F5] py-24 sm:py-28 lg:py-32"
     >
-      {/* Background Decoration */}
+      {/* Background decoration */}
       <div className="pointer-events-none absolute -right-40 top-20 h-96 w-96 rounded-full bg-[#D49AAA]/10 blur-[100px]" />
+      <div className="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-[#A52D50]/[0.06] blur-[100px]" />
 
-      <div className="relative mx-auto max-w-7xl">
-
-        {/* ---------------------------------- */}
-        {/* SECTION HEADING */}
-        {/* ---------------------------------- */}
-
-        <div className="mb-20 grid items-end gap-8 lg:grid-cols-2">
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            animate={headingInView ? "visible" : "hidden"}
-          >
-            <motion.div
-              variants={revealVariants}
-              className="mb-6 flex items-center gap-3"
-            >
-              <span className="h-px w-10 bg-[#A52D50]" />
-
-              <span className="text-xs font-semibold uppercase tracking-[0.25em] text-[#A52D50]">
-                01 / About Me
-              </span>
-            </motion.div>
-
-            <div className="overflow-hidden">
-              <motion.h2
-                variants={revealVariants}
-                className="font-[family-name:var(--font-heading)] text-5xl font-bold leading-[1.08] tracking-tight text-[#351525] sm:text-6xl lg:text-7xl"
-              >
-                Beyond the
-              </motion.h2>
-            </div>
-
-            <div className="overflow-hidden">
-              <motion.h2
-                variants={revealVariants}
-                className="font-[family-name:var(--font-heading)] text-5xl font-bold leading-[1.08] tracking-tight text-[#A52D50] sm:text-6xl lg:text-7xl"
-              >
-                Code.
-              </motion.h2>
-            </div>
-          </motion.div>
-
-          <motion.p
-            initial={{ opacity: 0, y: 25 }}
-            animate={
-              headingInView
-                ? { opacity: 1, y: 0 }
-                : { opacity: 0, y: 25 }
-            }
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="max-w-lg text-base leading-8 text-[#351525]/65 lg:justify-self-end"
-          >
-            Every great digital experience starts with an idea.
-            I enjoy transforming those ideas into meaningful,
-            functional and visually engaging web experiences.
-          </motion.p>
-        </div>
-
-        {/* ---------------------------------- */}
-        {/* MAIN ABOUT CONTENT */}
-        {/* ---------------------------------- */}
-
-        <div className="grid items-center gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:gap-20">
-
-          {/* Profile Image */}
-          <motion.div
-            style={{ y: imageY }}
-            initial={{
-              opacity: 0,
-              filter: "blur(15px)",
-              clipPath: "inset(15% 15% 15% 15% round 24px)",
-            }}
-            whileInView={{
-              opacity: 1,
-              filter: "blur(0px)",
-              clipPath: "inset(0% 0% 0% 0% round 24px)",
-            }}
-            viewport={{ once: true, amount: 0.3 }}
-            transition={{
-              duration: 1.1,
-              ease: [0.22, 1, 0.36, 1],
-            }}
-            className="relative mx-auto w-full max-w-[460px]"
-          >
-            <div className="relative aspect-[4/5] overflow-hidden rounded-3xl bg-[#EBDCE1]">
-
-              <Image
-                src="/images/profile/profile.png"
-                alt="Siam Sheikh - Software Engineer"
-                fill
-                priority={false}
-                sizes="(max-width: 768px) 100vw, 460px"
-                className="object-cover"
-              />
-
-              <div className="absolute inset-0 bg-gradient-to-t from-[#351525]/30 via-transparent to-transparent" />
-
-              <div className="absolute bottom-6 left-6">
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-white/75">
-                  The person behind the code
-                </p>
-
-                <h3 className="mt-2 font-[family-name:var(--font-heading)] text-3xl font-bold text-white">
-                  Siam Sheikh.
-                </h3>
-              </div>
-            </div>
-
-            {/* Floating decorative element */}
-            <motion.div
-              animate={{ y: [0, -12, 0], rotate: [0, 5, 0] }}
-              transition={{
-                duration: 4,
-                repeat: Infinity,
-                ease: "easeInOut",
-              }}
-              className="absolute -right-5 -top-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-[#A52D50] text-white shadow-xl shadow-[#A52D50]/20"
-            >
-              <FiStar size={27} />
-            </motion.div>
-
-            {/* Location Badge */}
-            <motion.div
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.5 }}
-              className="absolute -bottom-5 -right-3 flex items-center gap-2 rounded-xl border border-[#351525]/10 bg-white px-4 py-3 shadow-xl sm:-right-7"
-            >
-              <FiMapPin className="text-[#A52D50]" />
-
-              <span className="text-xs font-semibold text-[#351525]">
-                Bangladesh
-              </span>
-            </motion.div>
-          </motion.div>
-
-          {/* About Text */}
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
-            className="pt-5"
-          >
-            <motion.p
-              variants={revealVariants}
-              className="mb-3 text-sm font-semibold uppercase tracking-[0.2em] text-[#A52D50]"
-            >
-              Hello, I'm Siam Sheikh
-            </motion.p>
-
-            <motion.h3
-              variants={revealVariants}
-              className="max-w-xl font-[family-name:var(--font-heading)] text-3xl font-bold leading-tight text-[#351525] sm:text-4xl"
-            >
-              I build digital experiences that make an impact.
-            </motion.h3>
-
-            {/* Text Mask Reveal */}
-            <div className="mt-7 space-y-4 text-[15px] leading-8 text-[#351525]/65">
-              {[
-                "I'm a Software Engineer and Professional Web Developer passionate about creating modern, responsive and user-focused websites.",
-                "I enjoy working with modern frontend technologies, crafting intuitive interfaces and turning creative ideas into practical digital solutions.",
-                "For me, great development is not just about writing code. It's about creating experiences that look good, work smoothly and solve real problems.",
-              ].map((paragraph, index) => (
-                <div key={index} className="overflow-hidden">
-                  <motion.p
-                    initial={{ y: "105%", opacity: 0 }}
-                    whileInView={{ y: 0, opacity: 1 }}
-                    viewport={{ once: true, amount: 0.5 }}
-                    transition={{
-                      duration: 0.8,
-                      delay: index * 0.15,
-                      ease: [0.22, 1, 0.36, 1],
-                    }}
-                  >
-                    {paragraph}
-                  </motion.p>
-                </div>
-              ))}
-            </div>
-
-            {/* Statistics */}
-            <motion.div
-              variants={revealVariants}
-              className="mt-10 grid grid-cols-2 gap-8 border-y border-[#351525]/10 py-7"
-            >
-              <AnimatedStat
-                value={5}
-                suffix="+"
-                label="Years of Experience"
-              />
-
-              <AnimatedStat
-                value={3}
-                suffix="+"
-                label="Areas of Expertise"
-              />
-            </motion.div>
-
-            {/* CTA */}
-            <motion.div
-              variants={revealVariants}
-              className="mt-8"
-            >
-              <Link
-                href="/about"
-                className="group inline-flex items-center gap-3 rounded-full bg-[#A52D50] px-7 py-4 text-sm font-semibold text-white transition-all duration-300 hover:bg-[#351525]"
-              >
-                Discover My Story
-
-                <FiArrowUpRight
-                  size={19}
-                  className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-                />
-              </Link>
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* ---------------------------------- */}
-        {/* EXPERTISE BENTO GRID */}
-        {/* ---------------------------------- */}
-
-        <div className="mt-32">
-
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.7 }}
-            className="mb-10 flex flex-col justify-between gap-4 sm:flex-row sm:items-end"
-          >
-            <div>
-              <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#A52D50]">
-                What I Focus On
-              </p>
-
-              <h3 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#351525] sm:text-4xl">
-                My Expertise.
-              </h3>
-            </div>
-
-            <p className="max-w-sm text-sm leading-7 text-[#351525]/55">
-              Combining technology, creativity and thoughtful
-              design to build better digital experiences.
-            </p>
-          </motion.div>
-
-          <motion.div
-            variants={containerVariants}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, amount: 0.15 }}
-            className="grid gap-5 md:grid-cols-3"
-          >
-            <motion.div variants={revealVariants}>
-              <ExpertiseCard
-                icon={<FiCode size={25} />}
-                number="01"
-                title="Frontend Development"
-                description="Building responsive, accessible and interactive web interfaces using modern frontend technologies."
-              />
-            </motion.div>
-
-            <motion.div variants={revealVariants}>
-              <ExpertiseCard
-                icon={<FiLayers size={25} />}
-                number="02"
-                title="UI & Web Design"
-                description="Creating clean, intuitive and visually engaging interfaces with attention to detail."
-              />
-            </motion.div>
-
-            <motion.div variants={revealVariants}>
-              <ExpertiseCard
-                icon={<FiShoppingBag size={25} />}
-                number="03"
-                title="E-commerce Solutions"
-                description="Developing user-friendly online stores and customized e-commerce experiences."
-              />
-            </motion.div>
-          </motion.div>
-        </div>
-
-        {/* ---------------------------------- */}
-        {/* CREATIVE PROCESS TIMELINE */}
-        {/* ---------------------------------- */}
-
-        <div ref={timelineRef} className="mt-32">
-
-          <motion.div
-            initial={{ opacity: 0, y: 25 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="mb-12"
-          >
-            <p className="mb-3 text-xs font-semibold uppercase tracking-[0.2em] text-[#A52D50]">
-              How I Work
-            </p>
-
-            <h3 className="font-[family-name:var(--font-heading)] text-3xl font-bold text-[#351525] sm:text-4xl">
-              From idea to experience.
-            </h3>
-          </motion.div>
-
-          <div className="relative grid gap-10 md:grid-cols-3">
-
-            {/* GSAP animated line */}
-            <svg
-              className="pointer-events-none absolute left-0 top-5 hidden h-1 w-full overflow-visible md:block"
-              viewBox="0 0 1000 4"
-              preserveAspectRatio="none"
-            >
-              <path
-                d="M 0 2 L 1000 2"
-                ref={timelinePathRef}
-                stroke="#A52D50"
-                strokeWidth="2"
-                fill="none"
-              />
-            </svg>
-
-            {[
-              {
-                number: "01",
-                title: "Discover",
-                description:
-                  "Understanding the idea, goals and problems before starting development.",
-              },
-              {
-                number: "02",
-                title: "Create",
-                description:
-                  "Transforming concepts into clean designs and functional web experiences.",
-              },
-              {
-                number: "03",
-                title: "Refine",
-                description:
-                  "Improving performance, responsiveness and details for a polished result.",
-              },
-            ].map((item, index) => (
-              <motion.div
-                key={item.number}
-                initial={{ opacity: 0, y: 35 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{
-                  duration: 0.7,
-                  delay: index * 0.2,
-                }}
-                className="relative"
-              >
-                <div className="relative z-10 mb-7 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#A52D50] bg-[#F5F5F5] text-xs font-bold text-[#A52D50]">
-                  {item.number}
-                </div>
-
-                <h4 className="font-[family-name:var(--font-heading)] text-xl font-bold text-[#351525]">
-                  {item.title}
-                </h4>
-
-                <p className="mt-3 max-w-sm text-sm leading-7 text-[#351525]/60">
-                  {item.description}
-                </p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-        {/* ---------------------------------- */}
-        {/* BOTTOM CTA */}
-        {/* ---------------------------------- */}
-
+      <div className="relative mx-auto grid max-w-7xl items-center gap-12 px-5 sm:px-8 lg:grid-cols-[1fr_1fr] lg:gap-16 xl:gap-20">
+        {/* LEFT: Animated technology showcase */}
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.8 }}
-          className="relative mt-32 overflow-hidden rounded-3xl bg-[#351525] px-7 py-12 sm:px-12 sm:py-16"
+          initial={reducedMotion ? false : { opacity: 0, x: -45 }}
+          animate={isInView || reducedMotion ? { opacity: 1, x: 0 } : {}}
+          transition={{ duration: 0.8, ease: "easeOut" }}
+          className="order-2 lg:order-1"
         >
-          <div className="absolute -right-20 -top-32 h-72 w-72 rounded-full bg-[#A52D50]/30 blur-[80px]" />
-
-          <div className="relative z-10 flex flex-col justify-between gap-8 md:flex-row md:items-center">
-
-            <div>
-              <p className="mb-4 text-xs font-semibold uppercase tracking-[0.2em] text-[#D49AAA]">
-                Want to know more?
-              </p>
-
-              <h3 className="max-w-xl font-[family-name:var(--font-heading)] text-3xl font-bold leading-tight text-white sm:text-4xl">
-                There's more to my story than just code.
-              </h3>
-            </div>
-
-            <Link
-              href="/about"
-              className="group inline-flex shrink-0 items-center justify-center gap-3 rounded-full bg-white px-7 py-4 text-sm font-semibold text-[#351525] transition-all duration-300 hover:bg-[#D49AAA] hover:text-white"
-            >
-              More About Me
-
-              <FiArrowUpRight
-                size={19}
-                className="transition-transform duration-300 group-hover:translate-x-1 group-hover:-translate-y-1"
-              />
-            </Link>
-          </div>
+          <TechnologyVisual reducedMotion={reducedMotion} />
         </motion.div>
 
+        {/* RIGHT: About content */}
+        <div className="order-1 lg:order-2">
+          <motion.div
+            variants={reveal}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            className="mb-6 flex items-center gap-3"
+          >
+            <span className="h-[2px] w-9 bg-[#A52D50]" />
+            <span className="text-xs font-bold uppercase tracking-[0.25em] text-[#A52D50]">
+              01 / About me
+            </span>
+          </motion.div>
+
+          <motion.h2
+            variants={reveal}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            transition={{ delay: 0.12, duration: 0.8 }}
+            className="max-w-xl text-4xl font-bold leading-[1.12] tracking-tight text-[#351525] sm:text-5xl xl:text-[62px]"
+          >
+            Turning ideas into{" "}
+            <span className="relative inline-block text-[#A52D50]">
+              digital experiences.
+              <motion.span
+                className="absolute -bottom-1 left-0 h-[3px] rounded-full bg-[#D49AAA]"
+                initial={{ width: 0 }}
+                animate={isInView ? { width: "100%" } : { width: 0 }}
+                transition={{ duration: 0.9, delay: 0.8 }}
+              />
+            </span>
+          </motion.h2>
+
+          <motion.p
+            variants={reveal}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            transition={{ delay: 0.25, duration: 0.8 }}
+            className="mt-7 max-w-xl text-base leading-8 text-[#351525]/70 sm:text-lg"
+          >
+            I&apos;m Siam Sheikh, a Software Engineer and Web Developer
+            passionate about building modern, responsive, and user-focused
+            digital products. I enjoy transforming ideas into clean,
+            functional experiences using modern web technologies.
+          </motion.p>
+
+          <motion.p
+            variants={reveal}
+            initial="hidden"
+            animate={isInView ? "visible" : "hidden"}
+            transition={{ delay: 0.35, duration: 0.8 }}
+            className="mt-4 max-w-xl text-sm leading-7 text-[#351525]/60 sm:text-base"
+          >
+            From crafting interactive interfaces to developing scalable web
+            applications, I focus on thoughtful design, performance, and
+            writing maintainable code.
+          </motion.p>
+
+          {/* Experience / focus cards */}
+          <motion.div
+            initial={{ opacity: 0, y: 25 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.5, duration: 0.7 }}
+            className="mt-9 grid grid-cols-2 gap-3 sm:gap-4"
+          >
+            <div className="group rounded-2xl border border-[#E9DCE1] bg-white/80 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_15px_35px_rgba(165,45,80,0.08)] sm:p-5">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50] transition-transform duration-300 group-hover:rotate-[-8deg]">
+                <FiLayers size={20} />
+              </div>
+              <p className="text-xl font-bold text-[#351525] sm:text-2xl">
+                5+ Years
+              </p>
+              <p className="mt-1 text-xs text-[#351525]/55 sm:text-sm">
+                Web development experience
+              </p>
+            </div>
+
+            <div className="group rounded-2xl border border-[#E9DCE1] bg-white/80 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_15px_35px_rgba(165,45,80,0.08)] sm:p-5">
+              <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50] transition-transform duration-300 group-hover:rotate-[-8deg]">
+                <FiCode size={20} />
+              </div>
+              <p className="text-xl font-bold text-[#351525] sm:text-2xl">
+                React & Next.js
+              </p>
+              <p className="mt-1 text-xs text-[#351525]/55 sm:text-sm">
+                Frontend development focus
+              </p>
+            </div>
+          </motion.div>
+
+          {/* Technology tags */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.65, duration: 0.7 }}
+            className="mt-7"
+          >
+            <p className="mb-3 text-xs font-bold uppercase tracking-[0.18em] text-[#351525]/45">
+              Technologies I work with
+            </p>
+            <div className="flex flex-wrap gap-2">
+              {["React.js", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"].map(
+                (tech) => (
+                  <span
+                    key={tech}
+                    className="rounded-full border border-[#A52D50]/15 bg-white/70 px-3.5 py-2 text-xs font-semibold text-[#351525]/75 transition-all duration-300 hover:border-[#A52D50] hover:bg-[#A52D50] hover:text-white"
+                  >
+                    {tech}
+                  </span>
+                )
+              )}
+            </div>
+          </motion.div>
+
+          {/* CTA */}
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            animate={isInView ? { opacity: 1, y: 0 } : {}}
+            transition={{ delay: 0.8, duration: 0.7 }}
+            className="mt-9"
+          >
+            <Link
+              href="/about"
+              className="group inline-flex items-center gap-4 rounded-full bg-[#A52D50] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(165,45,80,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#85213F] hover:shadow-[0_18px_38px_rgba(165,45,80,0.3)]"
+            >
+              More About Me
+              <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-300 group-hover:translate-x-1">
+                <FiArrowUpRight size={17} />
+              </span>
+            </Link>
+          </motion.div>
+        </div>
       </div>
     </section>
   );
