@@ -18,7 +18,7 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-hidden px-6 pt-24 lg:px-10"
+      className="relative flex min-h-screen items-center overflow-visible px-6 pt-24 lg:px-10"
     >
       <div className="mx-auto grid w-full max-w-7xl items-center gap-10 lg:grid-cols-2 lg:gap-16">
 

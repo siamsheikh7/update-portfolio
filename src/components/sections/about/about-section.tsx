@@ -336,17 +336,7 @@ export default function AboutSection() {
             functional experiences using modern web technologies.
           </motion.p>
 
-          <motion.p
-            variants={reveal}
-            initial="hidden"
-            animate={isInView ? "visible" : "hidden"}
-            transition={{ delay: 0.35, duration: 0.8 }}
-            className="mt-4 max-w-xl text-sm leading-7 text-[#351525]/60 sm:text-base"
-          >
-            From crafting interactive interfaces to developing scalable web
-            applications, I focus on thoughtful design, performance, and
-            writing maintainable code.
-          </motion.p>
+         
 
           {/* Experience / focus cards */}
           <motion.div
