@@ -1,7 +1,6 @@
 
 import { NextResponse } from "next/server";
 
-export const dynamic = "force-dynamic";
 
 type VercelProject = {
   id: string;
@@ -32,15 +31,15 @@ export async function GET() {
   }
 
   try {
-    const response = await fetch(
-      "https://api.vercel.com/v9/projects?limit=100",
-      {
-        headers: {
-          Authorization: `Bearer ${token}`,
-        },
-        next: { revalidate: 300 },
-      }
-    );
+   const response = await fetch(
+  "https://api.vercel.com/v9/projects?limit=100",
+  {
+    headers: {
+      Authorization: `Bearer ${token}`,
+    },
+    cache: "no-store",
+  }
+);
 
     if (!response.ok) {
       return NextResponse.json(
