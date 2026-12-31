@@ -37,7 +37,7 @@ export default function Hero() {
 
           {/* Introduction */}
           <p className="mb-4 text-lg font-medium text-[#351525]/60">
-            Hello, I'm
+            Hello, I&apos;m
           </p>
 
           <h1 className="text-3xl font-bold leading-[1.1] tracking-tight sm:text-4xl lg:text-5xl">

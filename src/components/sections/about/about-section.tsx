@@ -402,7 +402,7 @@ export default function AboutSection() {
             className="mt-9"
           >
             <Link
-              href="/about"
+              href="#experience"
               className="group inline-flex items-center gap-4 rounded-full bg-[#A52D50] px-7 py-4 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(165,45,80,0.2)] transition-all duration-300 hover:-translate-y-1 hover:bg-[#85213F] hover:shadow-[0_18px_38px_rgba(165,45,80,0.3)]"
             >
               More About Me

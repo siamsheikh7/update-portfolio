@@ -382,7 +382,6 @@ function ProjectCard({
             src={imagePath}
             alt={`${project.name} website screenshot`}
             fill
-            unoptimized
             sizes="
               (max-width: 640px) 100vw,
               (max-width: 1024px) 50vw,
@@ -646,33 +645,29 @@ export default function ProjectsSection() {
 
   /* Fetch Vercel projects */
 
+  const fetchProjectsList = useCallback(async () => {
+    const response = await fetch("/api/projects", {
+      cache: "no-store",
+    });
+
+    if (!response.ok) {
+      throw new Error("Unable to load your Vercel projects.");
+    }
+
+    const data: { projects?: Project[] } = await response.json();
+    const projectList = Array.isArray(data.projects) ? [...data.projects] : [];
+
+    // Show recently updated projects first.
+    projectList.sort((a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0));
+    return projectList;
+  }, []);
+
   const loadProjects = useCallback(async () => {
     setLoading(true);
     setError("");
 
     try {
-      const response = await fetch("/api/projects", {
-        cache: "no-store",
-      });
-
-      if (!response.ok) {
-        throw new Error(
-          "Unable to load your Vercel projects."
-        );
-      }
-
-      const data: { projects?: Project[] } =
-        await response.json();
-
-      const projectList = Array.isArray(data.projects)
-        ? data.projects
-        : [];
-
-      // Show recently updated projects first.
-      projectList.sort(
-        (a, b) => (b.updatedAt ?? 0) - (a.updatedAt ?? 0)
-      );
-
+      const projectList = await fetchProjectsList();
       setProjects(projectList);
     } catch (err) {
       setError(
@@ -683,11 +678,37 @@ export default function ProjectsSection() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [fetchProjectsList]);
 
   useEffect(() => {
-    void loadProjects();
-  }, [loadProjects]);
+    let cancelled = false;
+
+    fetchProjectsList()
+      .then((projectList) => {
+        if (!cancelled) {
+          setProjects(projectList);
+          setError("");
+        }
+      })
+      .catch((err) => {
+        if (!cancelled) {
+          setError(
+            err instanceof Error
+              ? err.message
+              : "Something went wrong while loading projects."
+          );
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false);
+        }
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [fetchProjectsList]);
 
   /* Initial six projects / all projects */
 

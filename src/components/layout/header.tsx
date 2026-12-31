@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { Menu, X } from "lucide-react";
+import { FiMenu, FiX } from "react-icons/fi";
 import { useState } from "react";
 
 const navLinks = [
@@ -42,7 +42,7 @@ export default function Header() {
           href="#contact"
           className="hidden rounded-full bg-[#A52D50] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#351525] md:block"
         >
-          Let's Talk
+          Let&apos;s Talk
         </Link>
 
         <button
@@ -50,7 +50,7 @@ export default function Header() {
           className="text-[#351525] md:hidden"
           aria-label="Toggle navigation"
         >
-          {menuOpen ? <X size={25} /> : <Menu size={25} />}
+          {menuOpen ? <FiX size={24} /> : <FiMenu size={24} />}
         </button>
       </nav>
 

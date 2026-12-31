@@ -1,6 +1,6 @@
 
 import Image from "next/image";
-import { Mail, MapPin } from "lucide-react";
+import { FiMail, FiMapPin } from "react-icons/fi";
 import {
   FaGithub,
   FaLinkedin,
@@ -45,12 +45,12 @@ export default function IDCardContent() {
 
         <div className="space-y-3 text-xs text-[#351525]/70">
           <div className="flex items-center gap-2">
-            <Mail size={14} className="text-[#A52D50]" />
+            <FiMail size={14} className="text-[#A52D50]" />
             <span>siamsheikh2m02@gmail.com</span>
           </div>
 
           <div className="flex items-center gap-2">
-            <MapPin size={14} className="text-[#A52D50]" />
+            <FiMapPin size={14} className="text-[#A52D50]" />
             <span>Bangladesh</span>
           </div>
         </div>

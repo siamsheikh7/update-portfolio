@@ -9,7 +9,6 @@ import {
   FiGithub,
   FiLinkedin,
   FiHeart,
-  FiCode,
   FiArrowRight,
 } from "react-icons/fi";
 
