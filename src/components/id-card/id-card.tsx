@@ -1,4 +1,3 @@
-
 "use client";
 
 import { motion, useMotionValue } from "motion/react";
@@ -10,29 +9,26 @@ export default function IDCard() {
   const y = useMotionValue(0);
 
   return (
-    <div className="relative flex h-[750px] w-full items-start justify-center overflow-visible">
-      {/* Background glow */}
-      <div className="pointer-events-none absolute left-1/2 top-20 h-80 w-80 -translate-x-1/2 rounded-full bg-[#D49AAA]/20 blur-3xl" />
-
+    <div className="relative flex h-[600px] w-full items-start justify-center overflow-visible sm:h-[660px]">
       {/* Lanyard */}
-      <IDCardLanyard x={x} y={y} />
+      <IDCardLanyard x={x} y={y} cardTop={150} />
 
       {/* Hanging point */}
-      <div className="absolute left-1/2 top-0 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-[#A52D50] bg-white shadow-md" />
+      <div className="absolute left-1/2 top-0 z-10 h-5 w-5 -translate-x-1/2 rounded-full border-4 border-[#A52D50] bg-white shadow-sm" />
 
       {/* Draggable ID Card */}
       <motion.div
         drag
         dragConstraints={{
-          left: -120,
-          right: 120,
+          left: -90,
+          right: 90,
           top: 0,
-          bottom: 650,
+          bottom: 120,
         }}
-        dragElastic={0.04}
+        dragElastic={0.05}
         dragMomentum={false}
         dragSnapToOrigin
-        className="absolute left-1/2 top-[170px] z-30 cursor-grab active:cursor-grabbing"
+        className="absolute left-1/2 top-[150px] z-30 cursor-grab active:cursor-grabbing"
         style={{
           x,
           y,
@@ -44,8 +40,8 @@ export default function IDCard() {
       </motion.div>
 
       {/* Instruction */}
-      <div className="pointer-events-none absolute bottom-5 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#A52D50]/10 bg-white/85 px-5 py-2 text-xs font-medium text-[#A52D50] shadow-sm backdrop-blur-sm">
-        ✦ Grab & drag the ID card
+      <div className="pointer-events-none absolute bottom-4 left-1/2 z-20 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E9DCE1] bg-white px-4 py-2 text-xs font-medium text-[#A52D50] shadow-sm">
+        Grab &amp; drag the ID card
       </div>
     </div>
   );

@@ -1,7 +1,6 @@
-
 "use client";
 
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import {
   FiArrowRight,
   FiArrowUpRight,
@@ -12,22 +11,19 @@ import {
   FiZap,
   FiStar,
 } from "react-icons/fi";
-import {
-  FaLaptopCode,
-  FaReact,
-} from "react-icons/fa";
+import { FaLaptopCode, FaReact } from "react-icons/fa";
 import { SiNextdotjs } from "react-icons/si";
 
 const experiences = [
   {
     id: "01",
     role: "Web Developer",
-    company: "Your Company Name",
+    company: "Independent & Client Work",
     type: "Full-time",
     location: "Remote",
     duration: "2024 — Present",
     description:
-      "Working with modern web technologies to build responsive, scalable and high-performance web applications.",
+      "Working with modern web technologies to build responsive, scalable, and high-performance web applications.",
     technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
     current: true,
     icon: SiNextdotjs,
@@ -36,12 +32,12 @@ const experiences = [
   {
     id: "02",
     role: "Frontend Developer",
-    company: "Your Project Name",
+    company: "Frontend & UI Projects",
     type: "Project-Based",
     location: "Remote",
     duration: "2023 — 2024",
     description:
-      "Developed modern and responsive web interfaces with clean, reusable and maintainable code.",
+      "Developed modern and responsive web interfaces with clean, reusable, and maintainable code.",
     technologies: ["React", "JavaScript", "CSS3", "Bootstrap", "Git"],
     current: false,
     icon: FaReact,
@@ -64,229 +60,195 @@ const experiences = [
 ];
 
 const stats = [
-  {
-    value: "03+",
-    label: "Projects & Experience",
-    icon: FiBriefcase,
-  },
-  {
-    value: "20+",
-    label: "Technologies",
-    icon: FiCode,
-  },
-  {
-    value: "100%",
-    label: "Dedication",
-    icon: FiZap,
-  },
-  {
-    value: "Lifetime",
-    label: "Learning Mindset",
-    icon: FiStar,
-  },
+  { value: "03+", label: "Projects & Experience", icon: FiBriefcase },
+  { value: "20+", label: "Technologies", icon: FiCode },
+  { value: "100%", label: "Dedication", icon: FiZap },
+  { value: "Lifetime", label: "Learning Mindset", icon: FiStar },
 ];
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 25 },
+  hidden: { opacity: 0, y: 20 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: { duration: 0.6 },
+    transition: { duration: 0.5, ease: "easeOut" as const },
   },
 };
 
 export default function ExperienceSection() {
+  const reducedMotion = useReducedMotion() ?? false;
+
   return (
     <section
       id="experience"
-      className="relative overflow-hidden bg-[#F5F5F5] px-5 py-24 sm:px-8 lg:px-12"
+      className="relative overflow-hidden bg-[#F5F5F5] py-20 sm:py-24 lg:py-28"
     >
-      {/* Background decorations */}
-      <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#D49AAA]/15 blur-3xl" />
-      <div className="pointer-events-none absolute -right-24 bottom-20 h-80 w-80 rounded-full bg-[#A52D50]/10 blur-3xl" />
-
-      <div className="relative mx-auto max-w-[1500px]">
-        <div className="grid gap-16 lg:grid-cols-[0.85fr_1.5fr] lg:gap-14">
-
+      <div className="mx-auto max-w-7xl px-5 sm:px-8">
+        <div className="grid gap-12 lg:grid-cols-[0.85fr_1.45fr] lg:gap-14">
           {/* LEFT CONTENT */}
           <motion.div
-            initial="hidden"
+            initial={reducedMotion ? false : "hidden"}
             whileInView="visible"
-            viewport={{ once: true, amount: 0.2 }}
+            viewport={{ once: true, amount: 0.15 }}
             variants={fadeUp}
             className="relative"
           >
-            <div className="mb-7 flex items-center gap-4">
-              <span className="h-[3px] w-14 rounded-full bg-[#A52D50]" />
-              <span className="text-sm font-bold tracking-wide text-[#A52D50]">
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-[2px] w-8 bg-[#A52D50]" />
+              <span className="text-xs font-semibold tracking-wide text-[#A52D50]">
                 03 / My Journey
               </span>
             </div>
 
-            <h2 className="max-w-xl text-5xl font-bold leading-[1.05] tracking-tight text-[#351525] sm:text-6xl xl:text-7xl">
-              Experience
-              <br />
-              <span className="text-[#A52D50]">& Journey.</span>
+            <h2 className="max-w-xl text-3xl font-bold leading-[1.12] tracking-tight text-[#351525] sm:text-4xl lg:text-5xl">
+              Experience{" "}
+              <span className="text-[#A52D50]">&amp; Journey.</span>
             </h2>
 
-            <p className="mt-7 max-w-lg text-base leading-8 text-[#6B5360] sm:text-lg">
-              Every experience is a step forward. Here’s a look at my
-              professional journey, the work I’ve been involved in,
-              and the technologies I use to turn ideas into reality.
+            <p className="mt-6 max-w-lg text-base leading-7 text-[#351525]/70 sm:leading-8">
+              Every experience is a step forward. Here&apos;s a look at my
+              professional journey, the work I&apos;ve been involved in, and the
+              technologies I use to turn ideas into reality.
             </p>
 
             {/* Learning card */}
-            <div className="mt-8 flex items-center gap-5 rounded-2xl border border-[#E9DCE1] bg-white/80 p-5 shadow-[0_8px_30px_rgba(53,21,37,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
-                <FiStar size={25} />
+            <div className="mt-8 flex items-center gap-4 rounded-2xl border border-[#E9DCE1] bg-white p-5">
+              <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
+                <FiStar size={20} />
               </div>
               <div>
-                <h3 className="font-bold text-[#351525]">
+                <h3 className="text-sm font-bold text-[#351525]">
                   Continuous Learning
                 </h3>
-                <p className="mt-1 text-sm text-[#8B7180]">
+                <p className="mt-0.5 text-xs text-[#351525]/60 sm:text-sm">
                   Always exploring new technologies
                 </p>
               </div>
             </div>
 
             {/* Stats */}
-            <div className="mt-7 grid grid-cols-2 gap-3">
+            <div className="mt-6 grid grid-cols-2 gap-3">
               {stats.map((stat, index) => {
                 const Icon = stat.icon;
 
                 return (
                   <motion.div
                     key={stat.label}
-                    initial={{ opacity: 0, y: 15 }}
+                    initial={reducedMotion ? false : { opacity: 0, y: 12 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="rounded-2xl border border-[#E9DCE1] bg-white/80 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-lg sm:p-5"
+                    transition={{ delay: index * 0.06, duration: 0.4 }}
+                    className="rounded-2xl border border-[#E9DCE1] bg-white p-4 transition-colors duration-200 hover:border-[#D49AAA]"
                   >
-                    <div className="flex items-center gap-3">
-                      <Icon className="shrink-0 text-2xl text-[#A52D50]" />
-                      <span className="text-2xl font-bold text-[#541D38]">
+                    <div className="flex items-center gap-2.5">
+                      <Icon size={18} className="shrink-0 text-[#A52D50]" />
+                      <span className="text-xl font-bold tabular-nums text-[#351525] sm:text-2xl">
                         {stat.value}
                       </span>
                     </div>
-                    <p className="mt-2 text-xs font-medium text-[#8B7180] sm:text-sm">
+                    <p className="mt-1.5 text-xs font-medium text-[#351525]/60">
                       {stat.label}
                     </p>
                   </motion.div>
                 );
               })}
             </div>
-
-            <p className="mt-10 font-serif text-3xl italic leading-tight text-[#A52D50] sm:text-4xl">
-              Let’s Build
-              <br />
-              Something Great Together.
-            </p>
-            <div className="ml-36 mt-3 h-2 w-32 -rotate-6 rounded-full border-t-[3px] border-[#A52D50]" />
           </motion.div>
 
           {/* RIGHT TIMELINE */}
           <div className="relative">
             {/* Timeline line */}
-            <div className="absolute bottom-8 left-[20px] top-8 w-[2px] bg-gradient-to-b from-[#D49AAA] via-[#A52D50] to-[#D49AAA] sm:left-[23px]" />
+            <div className="absolute bottom-8 left-[19px] top-8 w-[2px] bg-[#E9DCE1] sm:left-[22px]" />
 
-            <div className="space-y-7">
+            <div className="space-y-6">
               {experiences.map((experience, index) => {
                 const Icon = experience.icon;
 
                 return (
                   <motion.div
                     key={experience.id}
-                    initial={{ opacity: 0, x: 35 }}
-                    whileInView={{ opacity: 1, x: 0 }}
+                    initial={reducedMotion ? false : { opacity: 0, y: 20 }}
+                    whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true, amount: 0.15 }}
-                    transition={{
-                      duration: 0.65,
-                      delay: index * 0.15,
-                    }}
+                    transition={{ duration: 0.5, delay: index * 0.08 }}
                     className="relative pl-12 sm:pl-14"
                   >
                     {/* Timeline marker */}
-                    <div className="absolute left-0 top-7 z-10 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#F5F5F5] bg-gradient-to-br from-[#C34B70] to-[#85183D] text-white shadow-lg sm:h-[46px] sm:w-[46px]">
-                      <FiBriefcase size={18} />
+                    <div className="absolute left-0 top-6 z-10 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#F5F5F5] bg-[#A52D50] text-white sm:h-11 sm:w-11">
+                      <FiBriefcase size={16} />
                     </div>
 
                     {/* Experience card */}
-                    <div className="group relative overflow-hidden rounded-[22px] border border-[#EADDE3] bg-white/90 p-5 shadow-[0_12px_35px_rgba(53,21,37,0.07)] backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_20px_45px_rgba(165,45,80,0.13)] sm:p-7">
-                      <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[#D49AAA]/10 transition-transform duration-700 group-hover:scale-150" />
-
+                    <div className="group rounded-[20px] border border-[#E9DCE1] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#D49AAA] hover:shadow-[0_12px_32px_rgba(53,21,37,0.06)] sm:p-7">
                       {/* Top row */}
-                      <div className="relative flex flex-wrap items-center justify-between gap-3">
+                      <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="rounded-full bg-[#FCE5EC] px-4 py-2 text-xs font-bold text-[#941D49]">
+                          <span className="rounded-full bg-[#A52D50]/10 px-3.5 py-1 text-xs font-semibold tabular-nums text-[#A52D50]">
                             Experience {experience.id}
                           </span>
 
                           {experience.current && (
-                            <span className="flex items-center gap-2 rounded-full bg-[#E2F8E8] px-3 py-2 text-xs font-bold text-[#217A43]">
-                              <span className="h-2 w-2 animate-pulse rounded-full bg-[#22B65B]" />
+                            <span className="inline-flex items-center gap-1.5 rounded-full bg-[#E2F8E8] px-3 py-1 text-xs font-semibold text-[#1B6B3A]">
+                              <span className="h-1.5 w-1.5 rounded-full bg-[#22B65B]" />
                               Current
                             </span>
                           )}
                         </div>
 
-                        <div className="flex items-center gap-2 text-sm font-bold text-[#351525]">
-                          <FiCalendar className="text-[#A52D50]" size={17} />
+                        <div className="flex items-center gap-2 text-xs font-semibold tabular-nums text-[#351525]/80 sm:text-sm">
+                          <FiCalendar className="text-[#A52D50]" size={15} />
                           {experience.duration}
                         </div>
                       </div>
 
                       {/* Main card content */}
-                      <div className="relative mt-5 grid gap-5 md:grid-cols-[88px_1fr] xl:grid-cols-[88px_1fr_220px]">
+                      <div className="mt-5 grid gap-5 md:grid-cols-[80px_1fr] xl:grid-cols-[80px_1fr_210px]">
                         {/* Icon tile */}
-                        <div className="flex h-[88px] w-[88px] flex-col items-center justify-center gap-1 rounded-2xl border border-[#F2E4EA] bg-gradient-to-br from-[#FFF6F8] to-[#F8E8EF] text-[#A52D50] shadow-sm transition-transform duration-500 group-hover:scale-105">
-                          <Icon size={43} />
-                          <span className="text-xs font-bold">
+                        <div className="flex h-20 w-20 flex-col items-center justify-center gap-1 rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5] text-[#A52D50]">
+                          <Icon size={32} />
+                          <span className="text-[11px] font-semibold text-[#351525]">
                             {experience.iconLabel}
                           </span>
                         </div>
 
                         {/* Details */}
                         <div>
-                          <h3 className="text-xl font-bold text-[#351525] sm:text-2xl">
+                          <h3 className="text-lg font-bold text-[#351525] sm:text-xl">
                             {experience.role}
                           </h3>
 
-                          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold text-[#715968] sm:text-sm">
-                            <span className="flex items-center gap-2">
-                              <FiBriefcase className="text-[#A52D50]" />
+                          <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-xs font-medium text-[#351525]/65 sm:text-sm">
+                            <span className="flex items-center gap-1.5">
+                              <FiBriefcase className="text-[#A52D50]" size={13} />
                               {experience.company}
                             </span>
 
                             <span className="hidden text-[#D49AAA] sm:inline">|</span>
-
                             <span>{experience.type}</span>
-
                             <span className="hidden text-[#D49AAA] sm:inline">|</span>
 
                             <span className="flex items-center gap-1">
-                              <FiMapPin className="text-[#A52D50]" />
+                              <FiMapPin className="text-[#A52D50]" size={13} />
                               {experience.location}
                             </span>
                           </div>
 
-                          <p className="mt-4 text-sm leading-6 text-[#725E69]">
+                          <p className="mt-3 text-sm leading-6 text-[#351525]/70">
                             {experience.description}
                           </p>
                         </div>
 
                         {/* Tech stack */}
-                        <div className="border-t border-[#EADDE3] pt-4 xl:border-l xl:border-t-0 xl:pl-5 xl:pt-2">
-                          <h4 className="mb-3 text-sm font-bold text-[#4A2638]">
-                            Tech Stack:
+                        <div className="border-t border-[#E9DCE1] pt-4 xl:border-l xl:border-t-0 xl:pl-5 xl:pt-0">
+                          <h4 className="mb-2.5 text-xs font-semibold text-[#351525]/75">
+                            Tech stack
                           </h4>
 
-                          <div className="flex flex-wrap gap-2">
+                          <div className="flex flex-wrap gap-1.5">
                             {experience.technologies.map((technology) => (
                               <span
                                 key={technology}
-                                className="rounded-full border border-[#E8D6DF] bg-[#F8EFF3] px-3 py-1.5 text-[11px] font-semibold text-[#593447] transition-colors hover:border-[#A52D50] hover:bg-[#A52D50] hover:text-white"
+                                className="rounded-full border border-[#E9DCE1] bg-[#F5F5F5] px-2.5 py-1 text-[11px] font-medium text-[#351525]/80"
                               >
                                 {technology}
                               </span>
@@ -297,9 +259,9 @@ export default function ExperienceSection() {
                             <a
                               href="#projects"
                               aria-label={`Explore projects related to ${experience.role}`}
-                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A52D50] text-white shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#7D1C3B]"
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A52D50] text-white transition-colors duration-200 hover:bg-[#351525]"
                             >
-                              <FiArrowRight size={19} />
+                              <FiArrowRight size={17} />
                             </a>
                           </div>
                         </div>
@@ -314,39 +276,36 @@ export default function ExperienceSection() {
 
         {/* Bottom CTA */}
         <motion.div
-          initial={{ opacity: 0, y: 25 }}
+          initial={reducedMotion ? false : { opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
-          className="group relative mt-20 overflow-hidden rounded-[22px] bg-gradient-to-r from-[#761438] via-[#A52D50] to-[#7D153B] px-7 py-9 text-white shadow-[0_15px_40px_rgba(122,20,57,0.18)] sm:px-10 lg:px-14"
+          transition={{ duration: 0.55 }}
+          className="mt-16 rounded-[20px] bg-[#A52D50] px-6 py-8 text-white sm:px-10 lg:px-12"
         >
-          <div className="pointer-events-none absolute -right-10 -top-24 h-64 w-64 rounded-full border-[35px] border-white/5" />
-          <div className="pointer-events-none absolute -bottom-32 right-1/4 h-64 w-64 rounded-full bg-[#E66B91]/20 blur-2xl" />
-
-          <div className="relative flex flex-col items-center justify-between gap-7 md:flex-row">
-            <div className="flex items-center gap-5">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/15 text-[#FFD6E2]">
-                <FiStar size={30} />
+          <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
+            <div className="flex items-center gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-white/20 bg-white/10 text-white">
+                <FiStar size={22} />
               </div>
 
               <div>
-                <h3 className="text-xl font-bold sm:text-2xl">
-                  A Journey of Growth & Learning
+                <h3 className="text-lg font-bold sm:text-xl">
+                  A Journey of Growth &amp; Learning
                 </h3>
-                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/80">
-                  From learning the basics to building real-world solutions —
-                  my journey is all about continuous improvement and creating
-                  meaningful digital experiences.
+                <p className="mt-1 max-w-2xl text-sm leading-6 text-white/85">
+                  From learning the fundamentals to building real-world solutions
+                  — my focus is continuous improvement and creating meaningful
+                  digital experiences.
                 </p>
               </div>
             </div>
 
             <a
               href="#projects"
-              className="flex shrink-0 items-center gap-4 rounded-full border-2 border-white/80 px-6 py-3 text-sm font-bold transition-all duration-300 hover:bg-white hover:text-[#8A1940]"
+              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#351525] transition-colors duration-200 hover:bg-[#351525] hover:text-white"
             >
               Explore My Projects
-              <FiArrowUpRight size={20} />
+              <FiArrowUpRight size={18} />
             </a>
           </div>
         </motion.div>
