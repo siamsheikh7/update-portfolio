@@ -43,7 +43,7 @@ export default function Header() {
 
         <Link
           href="#contact"
-          className="hidden rounded-full bg-[#A52D50] px-6 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#351525] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A52D50] md:inline-flex"
+          className="hidden rounded-full bg-[#A52D50] px-5 py-2.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#351525] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#A52D50] md:inline-flex"
         >
           Let&apos;s Talk
         </Link>

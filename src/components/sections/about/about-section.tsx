@@ -39,7 +39,7 @@ const reveal = {
 
 function TechnologyVisual() {
   return (
-    <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-[20px] border border-[#E9DCE1] bg-[#351525] p-6 text-white shadow-[0_20px_50px_rgba(53,21,37,0.12)] sm:p-8">
+    <div className="mx-auto w-full max-w-[540px] overflow-hidden rounded-2xl border border-[#E9DCE1] bg-[#351525] p-6 text-white shadow-[0_20px_50px_rgba(53,21,37,0.12)] sm:p-8">
       {/* Studio header */}
       <div className="flex items-center justify-between border-b border-white/10 pb-4">
         <div className="flex items-center gap-2">
@@ -50,7 +50,7 @@ function TechnologyVisual() {
             stack.config.ts
           </span>
         </div>
-        <span className="rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#D49AAA]">
+        <span className="shrink-0 whitespace-nowrap rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[11px] font-medium text-[#D49AAA]">
           Production Stack
         </span>
       </div>
@@ -114,7 +114,7 @@ export default function AboutSection() {
             variants={reveal}
             initial={reducedMotion ? false : "hidden"}
             animate={isInView || reducedMotion ? "visible" : "hidden"}
-            className="mb-5 flex items-center gap-3"
+            className="mb-4 flex items-center gap-3"
           >
             <span className="h-[2px] w-8 bg-[#A52D50]" />
             <span className="text-xs font-semibold tracking-wide text-[#A52D50]">
@@ -138,7 +138,7 @@ export default function AboutSection() {
             initial={reducedMotion ? false : "hidden"}
             animate={isInView || reducedMotion ? "visible" : "hidden"}
             transition={{ delay: 0.16, duration: 0.6 }}
-            className="mt-6 max-w-xl text-base leading-7 text-[#351525]/70 sm:leading-8"
+            className="mt-5 max-w-xl text-base leading-7 text-[#351525]/70"
           >
             I&apos;m Siam Sheikh, a Software Engineer and Web Developer
             passionate about building modern, responsive, and user-focused
@@ -153,7 +153,7 @@ export default function AboutSection() {
             transition={{ delay: 0.24, duration: 0.55 }}
             className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2"
           >
-            <div className="rounded-2xl border border-[#E9DCE1] bg-white p-5 transition-colors duration-200 hover:border-[#D49AAA]">
+            <div className="rounded-2xl border border-[#E9DCE1] bg-white p-5 transition-colors duration-200 hover:border-[#D49AAA] sm:p-6">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
                 <FiLayers size={19} />
               </div>
@@ -165,7 +165,7 @@ export default function AboutSection() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-[#E9DCE1] bg-white p-5 transition-colors duration-200 hover:border-[#D49AAA]">
+            <div className="rounded-2xl border border-[#E9DCE1] bg-white p-5 transition-colors duration-200 hover:border-[#D49AAA] sm:p-6">
               <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
                 <FiCode size={19} />
               </div>

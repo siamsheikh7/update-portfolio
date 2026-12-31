@@ -197,7 +197,7 @@ function ProjectCard({
   return (
     <motion.article
       variants={reducedMotion ? undefined : cardVariants}
-      className="group relative flex h-full flex-col overflow-hidden rounded-[20px] border border-[#E9DCE1] bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_16px_40px_rgba(53,21,37,0.08)]"
+      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-[#E9DCE1] bg-white transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_16px_40px_rgba(53,21,37,0.08)]"
     >
       {/* Screenshot */}
       <div className="relative aspect-[16/10] overflow-hidden bg-[#351525]">
@@ -254,11 +254,11 @@ function ProjectCard({
           {project.name.replace(/-/g, " ")}
         </h3>
 
-        <p className="mt-2 min-h-[66px] text-sm leading-6 text-[#351525]/65">
+        <p className="mt-2 min-h-[72px] text-sm leading-6 text-[#351525]/70">
           {details.description}
         </p>
 
-        <div className="mt-4 flex flex-wrap gap-1.5">
+        <div className="mb-6 mt-4 flex flex-wrap gap-1.5">
           {technologies.map((technology) => (
             <span
               key={technology}
@@ -269,13 +269,13 @@ function ProjectCard({
           ))}
         </div>
 
-        <div className="mt-6 flex items-center gap-3 border-t border-[#E9DCE1] pt-5">
+        <div className="mt-auto flex items-center gap-3 border-t border-[#E9DCE1] pt-5">
           {project.liveUrl ? (
             <a
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="group/link inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#A52D50] px-4 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#351525]"
+              className="group/link inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#A52D50] px-5 py-2.5 text-xs font-semibold text-white transition-colors duration-200 hover:bg-[#351525]"
             >
               Live Preview
               <FiExternalLink
@@ -391,7 +391,7 @@ export default function ProjectsSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* SECTION HEADER */}
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
@@ -409,7 +409,7 @@ export default function ProjectsSection() {
               initial={reducedMotion ? false : { opacity: 0, y: 20 }}
               animate={isInView || reducedMotion ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: 0.08 }}
-              className="text-3xl font-bold leading-tight tracking-tight text-[#351525] sm:text-4xl lg:text-5xl"
+              className="text-3xl font-bold leading-[1.12] tracking-tight text-[#351525] sm:text-4xl lg:text-5xl"
             >
               Things I&apos;ve{" "}
               <span className="text-[#A52D50]">built.</span>
@@ -419,7 +419,7 @@ export default function ProjectsSection() {
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
               animate={isInView || reducedMotion ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.55, delay: 0.14 }}
-              className="mt-4 max-w-xl text-sm leading-7 text-[#351525]/65 sm:text-base"
+              className="mt-4 max-w-xl text-base leading-7 text-[#351525]/70"
             >
               A collection of projects, experiments, and digital experiences
               synced directly from my Vercel deployments.
@@ -461,7 +461,7 @@ export default function ProjectsSection() {
             {Array.from({ length: 6 }).map((_, index) => (
               <div
                 key={index}
-                className="overflow-hidden rounded-[20px] border border-[#E9DCE1] bg-white"
+                className="overflow-hidden rounded-2xl border border-[#E9DCE1] bg-white"
               >
                 <div className="aspect-[16/10] animate-pulse bg-[#E9DCE1]" />
                 <div className="space-y-4 p-6">

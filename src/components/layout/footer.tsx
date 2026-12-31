@@ -77,7 +77,7 @@ export default function Footer() {
 
           <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
             <div>
-              <h2 className="text-4xl font-bold leading-[1.08] tracking-tight sm:text-6xl lg:text-7xl">
+              <h2 className="text-3xl font-bold leading-[1.1] tracking-tight sm:text-5xl lg:text-6xl">
                 Let&apos;s build
                 <br />
                 <span className="text-[#D49AAA]">something great</span>
@@ -91,7 +91,7 @@ export default function Footer() {
 
             <a
               href="#contact"
-              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#A52D50] px-7 py-4 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#C44369] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D49AAA]"
+              className="group inline-flex w-fit shrink-0 items-center gap-3 rounded-full bg-[#A52D50] px-7 py-3.5 text-sm font-semibold text-white transition-colors duration-200 hover:bg-[#C44369] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#D49AAA]"
             >
               Let&apos;s Talk
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-white/15 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">

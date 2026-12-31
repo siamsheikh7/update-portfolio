@@ -13,9 +13,9 @@ export default function Hero() {
   return (
     <section
       id="home"
-      className="relative flex min-h-screen items-center overflow-x-clip px-5 pb-16 pt-28 sm:px-8 lg:pb-20"
+      className="relative flex min-h-screen items-center overflow-x-clip pb-12 pt-24 sm:pb-16 sm:pt-28 lg:py-24"
     >
-      <div className="mx-auto grid w-full max-w-7xl items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="mx-auto grid w-full max-w-7xl items-center gap-10 px-5 sm:px-8 lg:grid-cols-2 lg:gap-16">
         {/* Left Content */}
         <motion.div
           initial={reducedMotion ? false : { opacity: 0, y: 24 }}
@@ -44,7 +44,7 @@ export default function Hero() {
           </h2>
 
           {/* Description */}
-          <p className="mt-4 max-w-lg text-base leading-7 text-[#351525]/70 sm:leading-8">
+          <p className="mt-4 max-w-lg text-base leading-7 text-[#351525]/70">
             I build modern, responsive, and user-focused digital experiences
             with clean code and thoughtful design.
           </p>

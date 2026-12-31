@@ -59,7 +59,7 @@ export default function ServicesSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Header */}
-        <div className="mb-12 flex flex-col justify-between gap-6 md:mb-14 md:flex-row md:items-end">
+        <div className="mb-10 flex flex-col justify-between gap-6 md:mb-12 md:flex-row md:items-end">
           <div className="max-w-2xl">
             <motion.div
               initial={reducedMotion ? false : { opacity: 0, y: 16 }}
@@ -79,14 +79,14 @@ export default function ServicesSection() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.2 }}
               transition={{ duration: 0.55, delay: 0.08 }}
-              className="text-3xl font-bold leading-tight tracking-tight text-[#351525] sm:text-4xl lg:text-5xl"
+              className="text-3xl font-bold leading-[1.12] tracking-tight text-[#351525] sm:text-4xl lg:text-5xl"
             >
               How I can{" "}
               <span className="text-[#A52D50]">help you.</span>
             </motion.h2>
           </div>
 
-          <p className="max-w-md text-sm leading-7 text-[#351525]/65 sm:text-base">
+          <p className="max-w-md text-base leading-7 text-[#351525]/70">
             Focused web engineering services tailored for modern products,
             portfolios, and business platforms.
           </p>
@@ -104,7 +104,7 @@ export default function ServicesSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.15 }}
                 transition={{ duration: 0.45, delay: index * 0.08 }}
-                className="group flex h-full flex-col rounded-[20px] border border-[#E9DCE1] bg-white p-6 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_14px_34px_rgba(53,21,37,0.06)] sm:p-7"
+                className="group flex h-full flex-col rounded-2xl border border-[#E9DCE1] bg-white p-5 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_14px_34px_rgba(53,21,37,0.06)] sm:p-6"
               >
                 <div className="mb-6 flex items-center justify-between">
                   <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50] transition-colors duration-200 group-hover:bg-[#A52D50] group-hover:text-white">

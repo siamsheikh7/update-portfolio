@@ -93,7 +93,7 @@ export default function ExperienceSection() {
             variants={fadeUp}
             className="relative"
           >
-            <div className="mb-5 flex items-center gap-3">
+            <div className="mb-4 flex items-center gap-3">
               <span className="h-[2px] w-8 bg-[#A52D50]" />
               <span className="text-xs font-semibold tracking-wide text-[#A52D50]">
                 03 / My Journey
@@ -105,7 +105,7 @@ export default function ExperienceSection() {
               <span className="text-[#A52D50]">&amp; Journey.</span>
             </h2>
 
-            <p className="mt-6 max-w-lg text-base leading-7 text-[#351525]/70 sm:leading-8">
+            <p className="mt-5 max-w-lg text-base leading-7 text-[#351525]/70">
               Every experience is a step forward. Here&apos;s a look at my
               professional journey, the work I&apos;ve been involved in, and the
               technologies I use to turn ideas into reality.
@@ -138,7 +138,7 @@ export default function ExperienceSection() {
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                     transition={{ delay: index * 0.06, duration: 0.4 }}
-                    className="rounded-2xl border border-[#E9DCE1] bg-white p-4 transition-colors duration-200 hover:border-[#D49AAA]"
+                    className="rounded-2xl border border-[#E9DCE1] bg-white p-4 transition-colors duration-200 hover:border-[#D49AAA] sm:p-5"
                   >
                     <div className="flex items-center gap-2.5">
                       <Icon size={18} className="shrink-0 text-[#A52D50]" />
@@ -179,7 +179,7 @@ export default function ExperienceSection() {
                     </div>
 
                     {/* Experience card */}
-                    <div className="group rounded-[20px] border border-[#E9DCE1] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#D49AAA] hover:shadow-[0_12px_32px_rgba(53,21,37,0.06)] sm:p-7">
+                    <div className="group rounded-2xl border border-[#E9DCE1] bg-white p-5 transition-[border-color,box-shadow] duration-200 hover:border-[#D49AAA] hover:shadow-[0_12px_32px_rgba(53,21,37,0.06)] sm:p-6">
                       {/* Top row */}
                       <div className="flex flex-wrap items-center justify-between gap-3">
                         <div className="flex flex-wrap items-center gap-2">
@@ -233,7 +233,7 @@ export default function ExperienceSection() {
                             </span>
                           </div>
 
-                          <p className="mt-3 text-sm leading-6 text-[#351525]/70">
+                          <p className="mt-3 text-sm leading-6 text-[#351525]/75">
                             {experience.description}
                           </p>
                         </div>
@@ -280,7 +280,7 @@ export default function ExperienceSection() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.55 }}
-          className="mt-16 rounded-[20px] bg-[#A52D50] px-6 py-8 text-white sm:px-10 lg:px-12"
+          className="mt-14 rounded-2xl bg-[#A52D50] px-6 py-8 text-white sm:px-10 lg:px-12"
         >
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-center">
             <div className="flex items-center gap-4">
@@ -302,7 +302,7 @@ export default function ExperienceSection() {
 
             <a
               href="#projects"
-              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#351525] transition-colors duration-200 hover:bg-[#351525] hover:text-white"
+              className="inline-flex shrink-0 items-center gap-3 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-[#351525] transition-colors duration-200 hover:bg-[#351525] hover:text-white"
             >
               Explore My Projects
               <FiArrowUpRight size={18} />

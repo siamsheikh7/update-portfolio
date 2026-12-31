@@ -84,7 +84,7 @@ export default function ContactSection() {
               </span>
             </div>
 
-            <h2 className="text-3xl font-bold leading-tight tracking-tight text-[#351525] sm:text-4xl lg:text-5xl">
+            <h2 className="text-3xl font-bold leading-[1.12] tracking-tight text-[#351525] sm:text-4xl lg:text-5xl">
               Let&apos;s work{" "}
               <span className="text-[#A52D50]">together.</span>
             </h2>
@@ -97,7 +97,7 @@ export default function ContactSection() {
             <div className="mt-8 space-y-4">
               <a
                 href="mailto:siamsheikh2m02@gmail.com"
-                className="group flex items-center justify-between rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5]/60 p-4 transition-colors duration-200 hover:border-[#A52D50]"
+                className="group flex items-center justify-between rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5]/60 p-4 transition-colors duration-200 hover:border-[#A52D50] sm:p-5"
               >
                 <div className="flex items-center gap-3.5 min-w-0">
                   <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
@@ -118,7 +118,7 @@ export default function ContactSection() {
                 />
               </a>
 
-              <div className="flex items-center gap-3.5 rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5]/60 p-4">
+              <div className="flex items-center gap-3.5 rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5]/60 p-4 sm:p-5">
                 <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
                   <FiMapPin size={18} />
                 </div>
@@ -162,7 +162,7 @@ export default function ContactSection() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5, delay: 0.08 }}
-            className="rounded-[20px] border border-[#E9DCE1] bg-[#F5F5F5]/50 p-6 sm:p-8"
+            className="rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5]/50 p-6 sm:p-8"
           >
             <form onSubmit={handleSubmit} noValidate className="space-y-5">
               <div className="grid gap-5 sm:grid-cols-2">

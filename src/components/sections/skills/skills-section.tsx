@@ -152,7 +152,7 @@ function SkillCard({
   return (
     <motion.article
       variants={reducedMotion ? undefined : cardVariants}
-      className="group relative flex min-w-0 flex-col rounded-2xl border border-[#E9DCE1] bg-white p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#D49AAA] hover:shadow-[0_10px_24px_rgba(53,21,37,0.06)]"
+      className="group relative flex min-w-0 flex-col rounded-2xl border border-[#E9DCE1] bg-white p-4 transition-[transform,border-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-[#D49AAA] hover:shadow-[0_10px_24px_rgba(53,21,37,0.06)] sm:p-5"
     >
       <div className="mb-3 flex items-center justify-between">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-[#F5F5F5] transition-colors duration-200 group-hover:bg-[#A52D50]/10">
@@ -168,7 +168,7 @@ function SkillCard({
         {skill.name}
       </h3>
 
-      <p className="mt-1 min-h-8 text-xs leading-4 text-[#351525]/60">
+      <p className="mt-1.5 min-h-10 text-xs leading-5 text-[#351525]/60">
         {skill.description}
       </p>
 
@@ -200,7 +200,7 @@ export default function SkillsSection() {
     >
       <div className="mx-auto max-w-7xl px-5 sm:px-8">
         {/* Heading */}
-        <div className="mb-12 grid grid-cols-1 gap-6 lg:grid-cols-[1fr_0.85fr] lg:items-end">
+        <div className="mb-10 grid grid-cols-1 gap-6 md:mb-12 lg:grid-cols-[1fr_0.85fr] lg:items-end">
           <div>
             <motion.div
               variants={headingVariants}
@@ -219,7 +219,7 @@ export default function SkillsSection() {
               initial={reducedMotion ? false : "hidden"}
               animate={isInView || reducedMotion ? "visible" : "hidden"}
               transition={{ delay: 0.08 }}
-              className="max-w-2xl text-3xl font-bold leading-[1.15] tracking-tight text-[#351525] sm:text-4xl lg:text-5xl"
+              className="max-w-2xl text-3xl font-bold leading-[1.12] tracking-tight text-[#351525] sm:text-4xl lg:text-5xl"
             >
               My Technical{" "}
               <span className="text-[#A52D50]">Arsenal.</span>
@@ -232,7 +232,7 @@ export default function SkillsSection() {
             animate={isInView || reducedMotion ? "visible" : "hidden"}
             transition={{ delay: 0.14 }}
           >
-            <p className="max-w-lg text-sm leading-7 text-[#351525]/70 sm:text-base">
+            <p className="max-w-lg text-base leading-7 text-[#351525]/70">
               I work with modern technologies to transform ideas into
               functional, scalable, and engaging digital experiences. Here are
               the tools and technologies I use in my development workflow.
@@ -272,7 +272,7 @@ export default function SkillsSection() {
         </motion.div>
 
         {/* Skills panel */}
-        <div className="rounded-[20px] border border-[#E9DCE1] bg-[#F5F5F5]/50 p-4 sm:p-6 lg:p-8">
+        <div className="rounded-2xl border border-[#E9DCE1] bg-[#F5F5F5]/50 p-5 sm:p-6 lg:p-8">
           <div className="mb-6 flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
             <div>
               <h3 className="text-lg font-bold text-[#351525]">
