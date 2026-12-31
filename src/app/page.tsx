@@ -5,6 +5,8 @@ import AboutSection from "@/components/sections/about/about-section";
 import ProjectsSection from "@/components/sections/projects/projects-section";
 import SkillsSection from "@/components/sections/skills/skills-section";
 import ExperienceSection from "@/components/sections/experience/experience-section";
+import Footer from "@/components/layout/footer";
+
 
 
 export default function Home() {
@@ -16,6 +18,8 @@ export default function Home() {
       <ProjectsSection />
       <SkillsSection />
       <ExperienceSection />
+      <Footer />
+     
     </main>
   );
 }
