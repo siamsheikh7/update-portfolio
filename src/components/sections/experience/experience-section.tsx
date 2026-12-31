@@ -1,754 +1,354 @@
 
 "use client";
 
-import { useRef } from "react";
-import type { ElementType } from "react";
-
+import { motion } from "motion/react";
 import {
-  motion,
-  useInView,
-  useReducedMotion,
-} from "motion/react";
-
-import {
+  FiArrowRight,
   FiArrowUpRight,
   FiBriefcase,
   FiCalendar,
-  FiCheckCircle,
   FiCode,
-  FiLayers,
   FiMapPin,
+  FiZap,
   FiStar,
 } from "react-icons/fi";
+import {
+  FaLaptopCode,
+  FaReact,
+} from "react-icons/fa";
+import { SiNextdotjs } from "react-icons/si";
 
-/* =========================================
-   TYPES
-========================================= */
-
-type Experience = {
-  id: string;
-  role: string;
-  company: string;
-  type: string;
-  duration: string;
-  location: string;
-  description: string;
-  responsibilities: string[];
-  technologies: string[];
-  icon: ElementType;
-  featured?: boolean;
-};
-
-/* =========================================
-   EXPERIENCE DATA
-
-   Edit these entries with your real
-   employment and project experience.
-========================================= */
-
-const experiences: Experience[] = [
+const experiences = [
   {
     id: "01",
-    role: "Frontend Web Development",
-    company: "Independent / Freelance",
-    type: "Project-Based Experience",
-    duration: "Add your working period",
+    role: "Web Developer",
+    company: "Your Company Name",
+    type: "Full-time",
     location: "Remote",
+    duration: "2024 — Present",
     description:
-      "Creating modern, responsive and user-friendly web interfaces with a focus on clean design, performance and smooth user experiences.",
-    responsibilities: [
-      "Develop responsive websites using React and Next.js.",
-      "Build reusable components and maintain clean code structures.",
-      "Create modern interfaces with Tailwind CSS and CSS.",
-      "Improve website usability, responsiveness and performance.",
-    ],
-    technologies: [
-      "React",
-      "Next.js",
-      "JavaScript",
-      "TypeScript",
-      "Tailwind CSS",
-    ],
-    icon: FiCode,
-    featured: true,
+      "Working with modern web technologies to build responsive, scalable and high-performance web applications.",
+    technologies: ["React", "Next.js", "TypeScript", "Tailwind CSS", "MongoDB"],
+    current: true,
+    icon: SiNextdotjs,
+    iconLabel: "Next.js",
   },
   {
     id: "02",
-    role: "Full-Stack Web Projects",
-    company: "Personal & Client Projects",
-    type: "Project Experience",
-    duration: "Add your working period",
+    role: "Frontend Developer",
+    company: "Your Project Name",
+    type: "Project-Based",
     location: "Remote",
+    duration: "2023 — 2024",
     description:
-      "Developing complete web applications by combining interactive frontend experiences with backend functionality and database integration.",
-    responsibilities: [
-      "Develop application features with Node.js and Express.js.",
-      "Integrate APIs and manage application data.",
-      "Work with database technologies for data storage.",
-      "Build functional and scalable application structures.",
-    ],
-    technologies: [
-      "Node.js",
-      "Express.js",
-      "MongoDB",
-      "Firebase",
-      "REST API",
-    ],
-    icon: FiLayers,
+      "Developed modern and responsive web interfaces with clean, reusable and maintainable code.",
+    technologies: ["React", "JavaScript", "CSS3", "Bootstrap", "Git"],
+    current: false,
+    icon: FaReact,
+    iconLabel: "React",
   },
   {
     id: "03",
-    role: "E-commerce & CMS Development",
-    company: "Website Development Projects",
-    type: "Specialized Project Experience",
-    duration: "Add your working period",
-    location: "Remote",
+    role: "Web Development Journey",
+    company: "Learning & Projects",
+    type: "Self Learning",
+    location: "Bangladesh",
+    duration: "2021 — 2023",
     description:
-      "Building and customizing websites for online businesses with attention to visual presentation, usability and responsive layouts.",
-    responsibilities: [
-      "Customize WordPress websites and layouts.",
-      "Build and customize Shopify storefront experiences.",
-      "Create responsive product and landing pages.",
-      "Focus on clean layouts and user-friendly navigation.",
-    ],
-    technologies: [
-      "WordPress",
-      "Shopify",
-      "HTML5",
-      "CSS3",
-      "JavaScript",
-    ],
-    icon: FiBriefcase,
+      "Built a strong foundation in web development through continuous learning and hands-on practice.",
+    technologies: ["HTML5", "CSS3", "JavaScript", "GitHub", "Bootstrap"],
+    current: false,
+    icon: FaLaptopCode,
+    iconLabel: "Development",
   },
 ];
 
-/* =========================================
-   ANIMATIONS
-========================================= */
-
-const headingVariants = {
-  hidden: {
-    opacity: 0,
-    y: 25,
+const stats = [
+  {
+    value: "03+",
+    label: "Projects & Experience",
+    icon: FiBriefcase,
   },
+  {
+    value: "20+",
+    label: "Technologies",
+    icon: FiCode,
+  },
+  {
+    value: "100%",
+    label: "Dedication",
+    icon: FiZap,
+  },
+  {
+    value: "Lifetime",
+    label: "Learning Mindset",
+    icon: FiStar,
+  },
+];
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 25 },
   visible: {
     opacity: 1,
     y: 0,
-    transition: {
-      duration: 0.65,
-      ease: "easeOut" as const,
-    },
+    transition: { duration: 0.6 },
   },
 };
-
-const cardVariants = {
-  hidden: {
-    opacity: 0,
-    x: 35,
-  },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: {
-      duration: 0.6,
-      ease: "easeOut" as const,
-    },
-  },
-};
-
-/* =========================================
-   EXPERIENCE CARD
-========================================= */
-
-function ExperienceCard({
-  experience,
-  index,
-  reducedMotion,
-}: {
-  experience: Experience;
-  index: number;
-  reducedMotion: boolean;
-}) {
-  const Icon = experience.icon;
-
-  return (
-    <motion.article
-      variants={cardVariants}
-      initial={reducedMotion ? false : "hidden"}
-      whileInView="visible"
-      viewport={{
-        once: true,
-        amount: 0.15,
-      }}
-      whileHover={
-        reducedMotion
-          ? undefined
-          : {
-              y: -5,
-              transition: { duration: 0.25 },
-            }
-      }
-      className="
-        group relative
-        rounded-2xl
-        border border-[#E9DCE1]
-        bg-white
-        p-5
-        shadow-[0_8px_30px_rgba(53,21,37,0.025)]
-        transition-all duration-300
-        hover:border-[#D49AAA]
-        hover:shadow-[0_18px_45px_rgba(165,45,80,0.09)]
-        sm:p-7 lg:p-8
-      "
-    >
-      {/* Top accent */}
-
-      <div className="
-        absolute left-0 top-7
-        h-12 w-[3px]
-        rounded-r-full
-        bg-[#D49AAA]
-        transition-all duration-300
-        group-hover:h-20
-        group-hover:bg-[#A52D50]
-      " />
-
-      {/* Card header */}
-
-      <div className="
-        flex flex-col gap-5
-        sm:flex-row
-        sm:items-start
-        sm:justify-between
-      ">
-        <div className="flex items-start gap-4">
-
-          {/* Icon */}
-
-          <div className="
-            flex h-12 w-12 shrink-0
-            items-center justify-center
-            rounded-xl
-            bg-[#A52D50]/[0.07]
-            text-[#A52D50]
-            transition-all duration-300
-            group-hover:bg-[#A52D50]
-            group-hover:text-white
-          ">
-            <Icon size={22} />
-          </div>
-
-          <div>
-            <div className="
-              mb-2 flex flex-wrap
-              items-center gap-2
-            ">
-              <span className="
-                text-[10px] font-bold
-                uppercase tracking-[0.16em]
-                text-[#A52D50]
-              ">
-                EXPERIENCE {experience.id}
-              </span>
-
-              {experience.featured && (
-                <span className="
-                  inline-flex items-center gap-1
-                  rounded-full
-                  bg-[#A52D50]/[0.07]
-                  px-2 py-1
-                  text-[9px] font-semibold
-                  text-[#A52D50]
-                ">
-                  <FiStar size={10} />
-                  Featured
-                </span>
-              )}
-            </div>
-
-            <h3 className="
-              text-lg font-bold
-              leading-snug text-[#351525]
-              transition-colors
-              group-hover:text-[#A52D50]
-              sm:text-xl
-            ">
-              {experience.role}
-            </h3>
-
-            <p className="
-              mt-1 text-sm
-              font-semibold text-[#351525]/65
-            ">
-              {experience.company}
-            </p>
-          </div>
-        </div>
-
-        {/* Duration */}
-
-        <div className="
-          flex shrink-0 items-center gap-2
-          self-start rounded-full
-          border border-[#E9DCE1]
-          bg-[#F5F5F5]
-          px-3 py-2
-          text-[10px] font-semibold
-          text-[#351525]/65
-          sm:text-xs
-        ">
-          <FiCalendar
-            size={13}
-            className="text-[#A52D50]"
-          />
-          {experience.duration}
-        </div>
-      </div>
-
-      {/* Meta information */}
-
-      <div className="
-        mt-5 flex flex-wrap
-        items-center gap-x-5 gap-y-2
-        border-b border-[#E9DCE1]
-        pb-5
-      ">
-        <span className="
-          flex items-center gap-1.5
-          text-[11px] font-medium
-          text-[#351525]/55
-        ">
-          <FiBriefcase
-            size={13}
-            className="text-[#A52D50]"
-          />
-          {experience.type}
-        </span>
-
-        <span className="
-          flex items-center gap-1.5
-          text-[11px] font-medium
-          text-[#351525]/55
-        ">
-          <FiMapPin
-            size={13}
-            className="text-[#A52D50]"
-          />
-          {experience.location}
-        </span>
-      </div>
-
-      {/* Description */}
-
-      <p className="
-        mt-5 max-w-3xl
-        text-sm leading-7
-        text-[#351525]/65
-      ">
-        {experience.description}
-      </p>
-
-      {/* Responsibilities */}
-
-      <div className="mt-6">
-        <h4 className="
-          mb-3 text-xs font-bold
-          uppercase tracking-[0.12em]
-          text-[#351525]
-        ">
-          Key Responsibilities
-        </h4>
-
-        <ul className="
-          grid gap-3
-          sm:grid-cols-2
-        ">
-          {experience.responsibilities.map((item) => (
-            <li
-              key={item}
-              className="
-                flex items-start gap-2
-                text-xs leading-5
-                text-[#351525]/65
-              "
-            >
-              <FiCheckCircle
-                size={14}
-                className="
-                  mt-0.5 shrink-0
-                  text-[#A52D50]
-                "
-              />
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      {/* Technologies */}
-
-      <div className="
-        mt-6 flex flex-wrap
-        items-center gap-2
-        border-t border-[#E9DCE1]
-        pt-5
-      ">
-        <span className="
-          mr-1 text-[10px]
-          font-bold uppercase
-          tracking-[0.12em]
-          text-[#351525]/45
-        ">
-          Stack:
-        </span>
-
-        {experience.technologies.map((technology) => (
-          <span
-            key={technology}
-            className="
-              rounded-md
-              border border-[#E9DCE1]
-              bg-[#F5F5F5]
-              px-2.5 py-1.5
-              text-[10px] font-semibold
-              text-[#351525]/70
-              transition-all duration-200
-              hover:border-[#D49AAA]
-              hover:bg-[#A52D50]/[0.06]
-              hover:text-[#A52D50]
-            "
-          >
-            {technology}
-          </span>
-        ))}
-      </div>
-
-      {/* Bottom index */}
-
-      <div className="
-        pointer-events-none absolute
-        bottom-5 right-6
-        hidden text-5xl font-bold
-        text-[#A52D50]/[0.035]
-        sm:block
-      ">
-        0{index + 1}
-      </div>
-    </motion.article>
-  );
-}
-
-/* =========================================
-   MAIN SECTION
-========================================= */
 
 export default function ExperienceSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-
-  const isInView = useInView(sectionRef, {
-    once: true,
-    amount: 0.1,
-  });
-
-  const reducedMotion = useReducedMotion() ?? false;
-
   return (
     <section
-      ref={sectionRef}
       id="experience"
-      className="
-        relative overflow-hidden
-        bg-white
-        py-20 sm:py-24 lg:py-28
-      "
+      className="relative overflow-hidden bg-[#F5F5F5] px-5 py-24 sm:px-8 lg:px-12"
     >
-      {/* Background decoration */}
+      {/* Background decorations */}
+      <div className="pointer-events-none absolute -left-24 top-0 h-72 w-72 rounded-full bg-[#D49AAA]/15 blur-3xl" />
+      <div className="pointer-events-none absolute -right-24 bottom-20 h-80 w-80 rounded-full bg-[#A52D50]/10 blur-3xl" />
 
-      <div className="
-        pointer-events-none absolute
-        -right-40 top-20
-        h-[380px] w-[380px]
-        rounded-full
-        bg-[#D49AAA]/10
-        blur-[110px]
-      " />
+      <div className="relative mx-auto max-w-[1500px]">
+        <div className="grid gap-16 lg:grid-cols-[0.85fr_1.5fr] lg:gap-14">
 
-      <div className="
-        pointer-events-none absolute
-        -left-40 bottom-10
-        h-[350px] w-[350px]
-        rounded-full
-        bg-[#A52D50]/[0.045]
-        blur-[110px]
-      " />
-
-      <div className="
-        relative mx-auto
-        max-w-7xl
-        px-5 sm:px-8
-      ">
-
-        {/* Section heading */}
-
-        <div className="
-          mb-14 grid
-          grid-cols-1 gap-8
-          lg:grid-cols-[1fr_0.8fr]
-          lg:items-end
-        ">
-          <div>
-            <motion.div
-              variants={headingVariants}
-              initial={reducedMotion ? false : "hidden"}
-              animate={isInView ? "visible" : "hidden"}
-              className="
-                mb-5 flex
-                items-center gap-3
-              "
-            >
-              <span className="
-                h-[2px] w-9
-                bg-[#A52D50]
-              " />
-
-              <span className="
-                text-xs font-bold
-                uppercase tracking-[0.25em]
-                text-[#A52D50]
-              ">
-                03 / Professional Journey
-              </span>
-            </motion.div>
-
-            <motion.h2
-              variants={headingVariants}
-              initial={reducedMotion ? false : "hidden"}
-              animate={isInView ? "visible" : "hidden"}
-              transition={{ delay: 0.1 }}
-              className="
-                max-w-2xl
-                text-4xl font-bold
-                leading-[1.15]
-                tracking-tight
-                text-[#351525]
-                sm:text-5xl lg:text-6xl
-              "
-            >
-              Experience &
-              <span className="text-[#A52D50]">
-                {" "}Journey.
-              </span>
-            </motion.h2>
-          </div>
-
+          {/* LEFT CONTENT */}
           <motion.div
-            variants={headingVariants}
-            initial={reducedMotion ? false : "hidden"}
-            animate={isInView ? "visible" : "hidden"}
-            transition={{ delay: 0.2 }}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            variants={fadeUp}
+            className="relative"
           >
-            <p className="
-              max-w-lg
-              text-sm leading-7
-              text-[#351525]/65
-              sm:text-base
-            ">
-              Every project is an opportunity to learn,
-              create and grow. Here is an overview of
-              my development experience and the areas
-              I have been working on.
-            </p>
-
-            <div className="
-              mt-5 flex flex-wrap
-              items-center gap-2
-            ">
-              <span className="
-                inline-flex items-center gap-2
-                rounded-full bg-[#F5F5F5]
-                px-3.5 py-2
-                text-[11px] font-semibold
-                text-[#A52D50]
-              ">
-                <FiCode size={13} />
-                Web Development
-              </span>
-
-              <span className="
-                rounded-full
-                border border-[#E9DCE1]
-                px-3.5 py-2
-                text-[11px] font-semibold
-                text-[#351525]/60
-              ">
-                Continuous Growth
+            <div className="mb-7 flex items-center gap-4">
+              <span className="h-[3px] w-14 rounded-full bg-[#A52D50]" />
+              <span className="text-sm font-bold tracking-wide text-[#A52D50]">
+                03 / My Journey
               </span>
             </div>
-          </motion.div>
-        </div>
 
-        {/* Timeline */}
+            <h2 className="max-w-xl text-5xl font-bold leading-[1.05] tracking-tight text-[#351525] sm:text-6xl xl:text-7xl">
+              Experience
+              <br />
+              <span className="text-[#A52D50]">& Journey.</span>
+            </h2>
 
-        <div className="
-          relative mx-auto
-          max-w-5xl
-        ">
+            <p className="mt-7 max-w-lg text-base leading-8 text-[#6B5360] sm:text-lg">
+              Every experience is a step forward. Here’s a look at my
+              professional journey, the work I’ve been involved in,
+              and the technologies I use to turn ideas into reality.
+            </p>
 
-          {/* Timeline vertical line */}
-
-          <div className="
-            absolute left-[15px] top-5
-            h-[calc(100%-40px)] w-px
-            bg-[#E9DCE1]
-            sm:left-[23px]
-          " />
-
-          {/* Timeline progress decoration */}
-
-          <motion.div
-            initial={{ scaleY: 0 }}
-            whileInView={{ scaleY: 1 }}
-            viewport={{ once: true }}
-            transition={{
-              duration: reducedMotion ? 0 : 1.5,
-              ease: "easeInOut",
-            }}
-            style={{ originY: 0 }}
-            className="
-              absolute left-[15px] top-5
-              h-[calc(100%-40px)] w-[2px]
-              bg-[#A52D50]
-              sm:left-[23px]
-            "
-          />
-
-          <div className="
-            space-y-8
-            sm:space-y-10
-          ">
-            {experiences.map((experience, index) => (
-              <div
-                key={experience.id}
-                className="
-                  relative pl-10
-                  sm:pl-16
-                "
-              >
-                {/* Timeline dot */}
-
-                <motion.div
-                  initial={
-                    reducedMotion
-                      ? false
-                      : { scale: 0, opacity: 0 }
-                  }
-                  whileInView={{
-                    scale: 1,
-                    opacity: 1,
-                  }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: 0.1,
-                  }}
-                  className="
-                    absolute left-[7px] top-7
-                    z-10 flex h-[17px] w-[17px]
-                    items-center justify-center
-                    rounded-full
-                    border-[3px] border-white
-                    bg-[#A52D50]
-                    shadow-[0_0_0_3px_rgba(165,45,80,0.13)]
-                    sm:left-[15px]
-                  "
-                />
-
-                <ExperienceCard
-                  experience={experience}
-                  index={index}
-                  reducedMotion={reducedMotion}
-                />
+            {/* Learning card */}
+            <div className="mt-8 flex items-center gap-5 rounded-2xl border border-[#E9DCE1] bg-white/80 p-5 shadow-[0_8px_30px_rgba(53,21,37,0.04)] backdrop-blur-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-lg">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-[#A52D50]/10 text-[#A52D50]">
+                <FiStar size={25} />
               </div>
-            ))}
+              <div>
+                <h3 className="font-bold text-[#351525]">
+                  Continuous Learning
+                </h3>
+                <p className="mt-1 text-sm text-[#8B7180]">
+                  Always exploring new technologies
+                </p>
+              </div>
+            </div>
+
+            {/* Stats */}
+            <div className="mt-7 grid grid-cols-2 gap-3">
+              {stats.map((stat, index) => {
+                const Icon = stat.icon;
+
+                return (
+                  <motion.div
+                    key={stat.label}
+                    initial={{ opacity: 0, y: 15 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ delay: index * 0.1 }}
+                    className="rounded-2xl border border-[#E9DCE1] bg-white/80 p-4 transition-all duration-300 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-lg sm:p-5"
+                  >
+                    <div className="flex items-center gap-3">
+                      <Icon className="shrink-0 text-2xl text-[#A52D50]" />
+                      <span className="text-2xl font-bold text-[#541D38]">
+                        {stat.value}
+                      </span>
+                    </div>
+                    <p className="mt-2 text-xs font-medium text-[#8B7180] sm:text-sm">
+                      {stat.label}
+                    </p>
+                  </motion.div>
+                );
+              })}
+            </div>
+
+            <p className="mt-10 font-serif text-3xl italic leading-tight text-[#A52D50] sm:text-4xl">
+              Let’s Build
+              <br />
+              Something Great Together.
+            </p>
+            <div className="ml-36 mt-3 h-2 w-32 -rotate-6 rounded-full border-t-[3px] border-[#A52D50]" />
+          </motion.div>
+
+          {/* RIGHT TIMELINE */}
+          <div className="relative">
+            {/* Timeline line */}
+            <div className="absolute bottom-8 left-[20px] top-8 w-[2px] bg-gradient-to-b from-[#D49AAA] via-[#A52D50] to-[#D49AAA] sm:left-[23px]" />
+
+            <div className="space-y-7">
+              {experiences.map((experience, index) => {
+                const Icon = experience.icon;
+
+                return (
+                  <motion.div
+                    key={experience.id}
+                    initial={{ opacity: 0, x: 35 }}
+                    whileInView={{ opacity: 1, x: 0 }}
+                    viewport={{ once: true, amount: 0.15 }}
+                    transition={{
+                      duration: 0.65,
+                      delay: index * 0.15,
+                    }}
+                    className="relative pl-12 sm:pl-14"
+                  >
+                    {/* Timeline marker */}
+                    <div className="absolute left-0 top-7 z-10 flex h-10 w-10 items-center justify-center rounded-full border-4 border-[#F5F5F5] bg-gradient-to-br from-[#C34B70] to-[#85183D] text-white shadow-lg sm:h-[46px] sm:w-[46px]">
+                      <FiBriefcase size={18} />
+                    </div>
+
+                    {/* Experience card */}
+                    <div className="group relative overflow-hidden rounded-[22px] border border-[#EADDE3] bg-white/90 p-5 shadow-[0_12px_35px_rgba(53,21,37,0.07)] backdrop-blur-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#D49AAA] hover:shadow-[0_20px_45px_rgba(165,45,80,0.13)] sm:p-7">
+                      <div className="pointer-events-none absolute -right-16 -top-20 h-48 w-48 rounded-full bg-[#D49AAA]/10 transition-transform duration-700 group-hover:scale-150" />
+
+                      {/* Top row */}
+                      <div className="relative flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="rounded-full bg-[#FCE5EC] px-4 py-2 text-xs font-bold text-[#941D49]">
+                            Experience {experience.id}
+                          </span>
+
+                          {experience.current && (
+                            <span className="flex items-center gap-2 rounded-full bg-[#E2F8E8] px-3 py-2 text-xs font-bold text-[#217A43]">
+                              <span className="h-2 w-2 animate-pulse rounded-full bg-[#22B65B]" />
+                              Current
+                            </span>
+                          )}
+                        </div>
+
+                        <div className="flex items-center gap-2 text-sm font-bold text-[#351525]">
+                          <FiCalendar className="text-[#A52D50]" size={17} />
+                          {experience.duration}
+                        </div>
+                      </div>
+
+                      {/* Main card content */}
+                      <div className="relative mt-5 grid gap-5 md:grid-cols-[88px_1fr] xl:grid-cols-[88px_1fr_220px]">
+                        {/* Icon tile */}
+                        <div className="flex h-[88px] w-[88px] flex-col items-center justify-center gap-1 rounded-2xl border border-[#F2E4EA] bg-gradient-to-br from-[#FFF6F8] to-[#F8E8EF] text-[#A52D50] shadow-sm transition-transform duration-500 group-hover:scale-105">
+                          <Icon size={43} />
+                          <span className="text-xs font-bold">
+                            {experience.iconLabel}
+                          </span>
+                        </div>
+
+                        {/* Details */}
+                        <div>
+                          <h3 className="text-xl font-bold text-[#351525] sm:text-2xl">
+                            {experience.role}
+                          </h3>
+
+                          <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs font-semibold text-[#715968] sm:text-sm">
+                            <span className="flex items-center gap-2">
+                              <FiBriefcase className="text-[#A52D50]" />
+                              {experience.company}
+                            </span>
+
+                            <span className="hidden text-[#D49AAA] sm:inline">|</span>
+
+                            <span>{experience.type}</span>
+
+                            <span className="hidden text-[#D49AAA] sm:inline">|</span>
+
+                            <span className="flex items-center gap-1">
+                              <FiMapPin className="text-[#A52D50]" />
+                              {experience.location}
+                            </span>
+                          </div>
+
+                          <p className="mt-4 text-sm leading-6 text-[#725E69]">
+                            {experience.description}
+                          </p>
+                        </div>
+
+                        {/* Tech stack */}
+                        <div className="border-t border-[#EADDE3] pt-4 xl:border-l xl:border-t-0 xl:pl-5 xl:pt-2">
+                          <h4 className="mb-3 text-sm font-bold text-[#4A2638]">
+                            Tech Stack:
+                          </h4>
+
+                          <div className="flex flex-wrap gap-2">
+                            {experience.technologies.map((technology) => (
+                              <span
+                                key={technology}
+                                className="rounded-full border border-[#E8D6DF] bg-[#F8EFF3] px-3 py-1.5 text-[11px] font-semibold text-[#593447] transition-colors hover:border-[#A52D50] hover:bg-[#A52D50] hover:text-white"
+                              >
+                                {technology}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="mt-4 flex justify-end">
+                            <a
+                              href="#projects"
+                              aria-label={`Explore projects related to ${experience.role}`}
+                              className="flex h-9 w-9 items-center justify-center rounded-full bg-[#A52D50] text-white shadow-md transition-all duration-300 hover:scale-110 hover:bg-[#7D1C3B]"
+                            >
+                              <FiArrowRight size={19} />
+                            </a>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           </div>
         </div>
 
         {/* Bottom CTA */}
-
         <motion.div
-          initial={
-            reducedMotion
-              ? false
-              : { opacity: 0, y: 20 }
-          }
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          initial={{ opacity: 0, y: 25 }}
+          whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          className="
-            mt-14 flex flex-col
-            items-center justify-center
-            text-center
-          "
+          transition={{ duration: 0.7 }}
+          className="group relative mt-20 overflow-hidden rounded-[22px] bg-gradient-to-r from-[#761438] via-[#A52D50] to-[#7D153B] px-7 py-9 text-white shadow-[0_15px_40px_rgba(122,20,57,0.18)] sm:px-10 lg:px-14"
         >
-          <div className="
-            mb-4 flex h-11 w-11
-            items-center justify-center
-            rounded-full
-            bg-[#A52D50]/[0.08]
-            text-[#A52D50]
-          ">
-            <FiStar size={19} />
+          <div className="pointer-events-none absolute -right-10 -top-24 h-64 w-64 rounded-full border-[35px] border-white/5" />
+          <div className="pointer-events-none absolute -bottom-32 right-1/4 h-64 w-64 rounded-full bg-[#E66B91]/20 blur-2xl" />
+
+          <div className="relative flex flex-col items-center justify-between gap-7 md:flex-row">
+            <div className="flex items-center gap-5">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full border border-white/20 bg-white/15 text-[#FFD6E2]">
+                <FiStar size={30} />
+              </div>
+
+              <div>
+                <h3 className="text-xl font-bold sm:text-2xl">
+                  A Journey of Growth & Learning
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-6 text-white/80">
+                  From learning the basics to building real-world solutions —
+                  my journey is all about continuous improvement and creating
+                  meaningful digital experiences.
+                </p>
+              </div>
+            </div>
+
+            <a
+              href="#projects"
+              className="flex shrink-0 items-center gap-4 rounded-full border-2 border-white/80 px-6 py-3 text-sm font-bold transition-all duration-300 hover:bg-white hover:text-[#8A1940]"
+            >
+              Explore My Projects
+              <FiArrowUpRight size={20} />
+            </a>
           </div>
-
-          <h3 className="
-            text-lg font-bold
-            text-[#351525]
-            sm:text-xl
-          ">
-            Always Building. Always Learning.
-          </h3>
-
-          <p className="
-            mt-2 max-w-md
-            text-xs leading-6
-            text-[#351525]/55
-            sm:text-sm
-          ">
-            I believe every new challenge brings
-            an opportunity to become a better developer.
-          </p>
-
-          <a
-            href="#projects"
-            className="
-              group mt-6 inline-flex
-              items-center gap-2
-              rounded-full
-              bg-[#A52D50]
-              px-6 py-3
-              text-xs font-semibold
-              text-white
-              shadow-lg
-              shadow-[#A52D50]/15
-              transition-all duration-300
-              hover:-translate-y-1
-              hover:bg-[#351525]
-            "
-          >
-            Explore My Projects
-
-            <FiArrowUpRight
-              size={16}
-              className="
-                transition-transform
-                group-hover:translate-x-1
-                group-hover:-translate-y-1
-              "
-            />
-          </a>
         </motion.div>
       </div>
     </section>
